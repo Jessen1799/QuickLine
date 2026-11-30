@@ -1,0 +1,6 @@
+@QuickLine.API_HostAddress = http://localhost:5082
+
+GET {{QuickLine.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

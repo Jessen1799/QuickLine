@@ -1,0 +1,7 @@
+﻿services:
+  quickline.api:
+    image: quickline.api
+    build:
+      context: .
+      dockerfile: QuickLine.API/Dockerfile
+
