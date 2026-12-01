@@ -1,6 +1,8 @@
-﻿namespace QuickLine.Application.Services;
+﻿using QuickLine.Application.Interfaces;
 
-public class UserService
+namespace QuickLine.Application.Services;
+
+public class UserService : IUserService
 {
     
 }

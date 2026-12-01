@@ -1,6 +1,8 @@
-﻿namespace QuickLine.Application.Services;
+﻿using QuickLine.Application.Interfaces;
 
-public class QueueService
+namespace QuickLine.Application.Services;
+
+public class QueueService : IQueueService
 {
     
 }
