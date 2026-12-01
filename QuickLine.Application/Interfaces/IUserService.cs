@@ -1,6 +1,8 @@
 ﻿namespace QuickLine.Application.Interfaces;
 
-public class IUserService
+public interface IUserService
 {
+    Task<bool> RegisterUserAsync(string email, string password);
+    Task<bool> ValidateUserAsync(string email, string password);
     
 }
