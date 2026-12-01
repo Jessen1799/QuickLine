@@ -1,6 +1,8 @@
-﻿namespace QuickLine.Infrastructure.Repositories;
+﻿using QuickLine.Application.Interfaces;
 
-public class MongoQueueRepository
+namespace QuickLine.Infrastructure.Repositories;
+
+public class MongoQueueRepository : IQueueRepository
 {
     
 }

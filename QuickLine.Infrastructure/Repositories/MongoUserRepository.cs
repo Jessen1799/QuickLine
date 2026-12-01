@@ -1,6 +1,8 @@
-﻿namespace QuickLine.Infrastructure.Repositories;
+﻿using QuickLine.Application.Interfaces;
 
-public class MongoUserRepository
+namespace QuickLine.Infrastructure.Repositories;
+
+public class MongoUserRepository : IUserRepository
 {
     
 }

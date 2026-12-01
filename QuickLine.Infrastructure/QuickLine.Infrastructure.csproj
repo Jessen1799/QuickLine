@@ -6,4 +6,9 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\QuickLine.Application\QuickLine.Application.csproj" />
+      <ProjectReference Include="..\QuickLine.Domain\QuickLine.Domain.csproj" />
+    </ItemGroup>
+
 </Project>
