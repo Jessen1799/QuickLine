@@ -1,3 +1,4 @@
+using QuickLine.API.Endpoints;
 using QuickLine.Application.Interfaces;
 using QuickLine.Application.Services;
 using QuickLine.Infrastructure.Repositories;
@@ -25,7 +26,9 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    app.UseSwaggerUI();
     app.MapOpenApi();
 }
 
+app.MapAuthentication();
 app.Run();

@@ -1,6 +1,9 @@
-﻿namespace QuickLine.Application.Interfaces;
+﻿using QuickLine.Domain.Models;
 
-public class IUserRepository
+namespace QuickLine.Application.Interfaces;
+
+public interface IUserRepository
 {
-    
+    public Task<bool> CreateUserAsync(User user);
+    public Task<bool> ReadUserAsync(User user);
 }

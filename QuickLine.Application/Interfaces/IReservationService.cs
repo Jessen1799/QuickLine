@@ -1,6 +1,6 @@
 ﻿namespace QuickLine.Application.Interfaces;
 
-public class IReservationService
+public interface IReservationService
 {
     
 }
