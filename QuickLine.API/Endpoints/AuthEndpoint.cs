@@ -61,7 +61,7 @@ public static class AuthEndpoint
             //header to the response using httpcontext 
             await httpContext.SignInAsync(AuthSchemes.Cookie, principal);
             return Results.Ok("Login successful");
-        }).AllowAnonymous();
+        }).AllowAnonymous(); 
         
         
         //Post for logout
