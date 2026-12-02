@@ -1,6 +1,8 @@
+using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints;
 using QuickLine.Application.Interfaces;
 using QuickLine.Application.Services;
+using QuickLine.Domain.Constants;
 using QuickLine.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +22,40 @@ builder.Services.AddSingleton<IReservationService, ReservationService>();
 builder.Services.AddSingleton<IQueueService, QueueService>();
 #endregion
 
+#region Registration of Authentication and Authorization in DI-container
+//register Cookie authentication using AuthSchemes.Cookie as name and set it as default authentication scheme.
+builder.Services.AddAuthentication(AuthSchemes.Cookie).AddCookie(AuthSchemes.Cookie, options =>
+{
+    //set lifetime of cookie
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    //let user refresh cookie
+    options.SlidingExpiration = true;
+});
+
+//register Authorization policies
+builder.Services.AddAuthorization(policyBuilder =>
+{
+    //Register policy for User
+    policyBuilder.AddPolicy(AuthPolicy.UserOnly, policy =>
+    {
+        policy
+            .RequireAuthenticatedUser()
+            .RequireRole(Role.User);
+    });
+    
+    
+    //Register policy for Admin
+    policyBuilder.AddPolicy(AuthPolicy.AdminOnly, policy =>
+    {
+        policy
+            .RequireAuthenticatedUser()
+            .RequireRole(Role.Admin);
+    });
+});
+
+
+#endregion
+
 
 var app = builder.Build();
 
@@ -30,7 +66,14 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+//OBS: NEEDS TO RUN BEFORE ENDPOINT!
+app.UseAuthentication();
+app.UseAuthorization();
+
 //Handles the mapping from our extension method
 app.MapQueue();
+
+
+
 app.MapAuthentication();
 app.Run();
