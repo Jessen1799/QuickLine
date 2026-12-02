@@ -6,7 +6,7 @@ using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Constants;
 
 namespace QuickLine.API.Endpoints;
-
+ 
 
 /**
  * These endpoint handles Authentication calls to the API
