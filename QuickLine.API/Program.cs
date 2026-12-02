@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Authentication;
-using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints;
 using QuickLine.Application.Interfaces;
 using QuickLine.Application.Services;
@@ -70,6 +68,10 @@ if (app.Environment.IsDevelopment())
 //OBS: NEEDS TO RUN BEFORE ENDPOINT!
 app.UseAuthentication();
 app.UseAuthorization();
+
+//Handles the mapping from our extension method
+app.MapQueue();
+
 
 
 app.MapAuthentication();
