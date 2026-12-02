@@ -30,5 +30,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+//Handles the mapping from our extension method
+app.MapQueue();
 app.MapAuthentication();
 app.Run();
