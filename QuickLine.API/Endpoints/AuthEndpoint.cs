@@ -58,7 +58,7 @@ public static class AuthEndpoint
             var principal = new ClaimsPrincipal(identity);
             
             //Pack in our principal in Cookie with cookie scheme selected and write the Set-cookie
-            //header to the response using httpcontext
+            //header to the response using httpcontext 
             await httpContext.SignInAsync(AuthSchemes.Cookie, principal);
             return Results.Ok("Login successful");
         }).AllowAnonymous();

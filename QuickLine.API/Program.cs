@@ -1,3 +1,4 @@
+using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints;
 using QuickLine.Application.Interfaces;
 using QuickLine.Application.Services;
