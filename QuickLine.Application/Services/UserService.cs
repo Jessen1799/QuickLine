@@ -10,7 +10,7 @@ public class UserService : IUserService
         throw new NotImplementedException();
     }
 
-    public Task<bool> ValidateUserAsync(string email, string password)
+    public Task<(User User, bool Success)> ValidateUserAsync(string email, string password)
     {
         throw new NotImplementedException();
     }
