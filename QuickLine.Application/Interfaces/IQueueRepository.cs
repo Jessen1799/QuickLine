@@ -1,7 +1,7 @@
 ﻿namespace QuickLine.Application.Interfaces;
 
 /// <summary>
-/// Class handles operations with MongoDB specifically for queue.
+/// Abstraction layer for repository with Dependency inversion principle.
 /// </summary>
 public interface IQueueRepository
 {
