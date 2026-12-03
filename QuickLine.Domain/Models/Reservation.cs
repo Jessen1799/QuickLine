@@ -2,8 +2,5 @@
 
 public class Reservation
 {
-    
-    public DateTime dateTime {get; set;}
-    public string email {get; set;}
-    
+    public DateTime reservationDate {get; set;}
 }
