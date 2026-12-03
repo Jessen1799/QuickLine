@@ -10,7 +10,12 @@ public class MongoUserRepository : IUserRepository
         throw new NotImplementedException();
     }
 
-    public Task<bool> ReadUserAsync(User user)
+    public Task<User?> ReadUserByEmailAsync(string userEmail)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<User>> GetAllUsersAsync()
     {
         throw new NotImplementedException();
     }

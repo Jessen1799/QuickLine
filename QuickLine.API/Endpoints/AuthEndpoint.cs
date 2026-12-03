@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Authentication;
 using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints.DTO;
 using QuickLine.Application.Interfaces;
-using QuickLine.Domain.Constants;
 
 namespace QuickLine.API.Endpoints;
  
@@ -29,6 +28,31 @@ public static class AuthEndpoint
             
             return Results.Ok("Register successful");
         }).AllowAnonymous();
+        
+        
+        //Post for registering an Admin to the system
+        endpoints.MapPost("/register/admin", async (UserDTO userDto, IUserService userService) =>
+        {
+            //call UserService to register user
+            var result = await userService.RegisterAdminAsync(userDto.Email, userDto.Password);
+            
+            //check result of the registration
+            if (!result)
+            {
+                return Results.BadRequest("Failed to register user");
+            }
+            
+            return Results.Ok("Register successful");
+        }).RequireAuthorization(AuthPolicy.AdminOnly);
+        
+        //Get for getting all Users and Admins from  the database
+        endpoints.MapGet("/users", async (IUserService userService ) =>
+        {
+            var users = await userService.GetAllUsersAsync();
+
+        }).RequireAuthorization(AuthPolicy.AdminOnly); 
+        
+        
         
         //Post for login 
         endpoints.MapPost("/login", async (UserDTO userDto, IUserService userService, HttpContext httpContext) =>
