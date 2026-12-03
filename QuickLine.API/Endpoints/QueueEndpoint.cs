@@ -16,10 +16,10 @@ public static class QueueEndpoint
             //We need to validate the input in HTTP request from client.
             //In this case specifically: A number which defines the total queue number for people who have been in line for the day.
             //If number sent by client is valid => Upload queue list for the day.
-            if (totalQueueNumber < 0)
+            /*if (totalQueueNumber < 0)
             {
                 return Results.BadRequest("No queue number provided");
-            }
+            }*/
             var result = await queueService.RegisterQueuelistAsync(totalQueueNumber);
 
             if (!result)
@@ -42,7 +42,7 @@ public static class QueueEndpoint
             return Results.Ok(result);
         });
         
-        //Gets current number in queue - used by dumb screen
+        //Gets current number in queue - used by dumb screen and admin
         endpoints.MapGet("/currentnumber", async (IQueueService queueService) =>
         {
             //Need to respond with current number in queue being dealt with

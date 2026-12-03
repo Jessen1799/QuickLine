@@ -4,26 +4,71 @@ namespace QuickLine.Application.Services;
 
 public class QueueService : IQueueService
 {
-    private List<int> queueList = new List<int>();
-    private int currentQueueNumber = 0;
+    //QueueList handles the current queue that is changing constantly during opening hours.
+    private List<int> _inMemoryQueueList = new List<int>();
+    //Index used to navigate in in-memory list
+    private int _currentIndex = 0;
+    //Queue  number that is given to user
+    private int _currentNumber = 0;
     
-    public Task<bool> RegisterQueuelistAsync(int queueNumber)
-    {
-        throw new NotImplementedException();
-    }
+    private IQueueRepository repository;
 
-    public Task<bool> ReadQueuelistAsync()
+    //Dependency injection with Dependency inversion principle. QueueService depends on the abstraction layer: IQueueRepository.
+    public QueueService(IQueueRepository queueRepository)
     {
-        throw new NotImplementedException();
+        repository = queueRepository;
     }
+    /// <summary>
+    /// Method validates the input from client to secure its a valid number.
+    /// Invokes repository to handle the communication with database and returns a boolean for API.
+    /// </summary>
+    /// <param name="totalQueueNumber"></param>
+    /// <returns></returns>
+    public Task<bool> RegisterQueuelistAsync(int totalQueueNumber)
+    {
+        //Validate input from client
+        //Return false if not valid
+        //Invoke repository method so the queue number is stored in db.
+        //Returns true if sucess.
+        
+        if (totalQueueNumber < 0)
+        {
+            return Task.FromResult(false);
+        }
+        var result = repository.CreateQueuelistAsync(totalQueueNumber);
 
+        return result;
+    }
+    
+    /// <summary>
+    /// Method generates a new number and adds the number to in-memory list
+    /// to represent the clients position in queue and returns the number to client.
+    /// </summary>
+    /// <returns></returns>
+    /// <exception cref="NotImplementedException"></exception>
     public Task<int> GetNewQueueNumberAsync()
     {
-        throw new NotImplementedException();
+        //Generate a new number
+        //currentNumber = 0;
+        //Count number up each time
+        //stars on 1 after count
+        _currentNumber++;
+        //Add the number to the list each time its invoked.
+        _inMemoryQueueList.Add(_currentNumber);
+        
+        return Task.FromResult(_currentNumber);
     }
 
     public Task<int> GetCurrentQueueNumberAsync()
     {
-        throw new NotImplementedException();
+        //First time its called it need to be index 0
+        //Which will be 1
+        //Then remove the number looked at which is also 1
+        //Next time method is invoked it looks at index 0 again
+        //It is now the number 2 at index 0??
+         var result = _inMemoryQueueList[_currentIndex]++;
+         Console.WriteLine(result);
+         
+         return Task.FromResult(result);
     }
 }
