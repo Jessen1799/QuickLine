@@ -66,9 +66,15 @@ public class QueueService : IQueueService
         //Then remove the number looked at which is also 1
         //Next time method is invoked it looks at index 0 again
         //It is now the number 2 at index 0??
-         var result = _inMemoryQueueList[_currentIndex]++;
-         Console.WriteLine(result);
-         
-         return Task.FromResult(result);
+        if (_currentIndex >= _inMemoryQueueList.Count)
+        {
+            throw new Exception("Index out of range in list _inMemoryQueueList");
+        }
+        var result = _inMemoryQueueList[_currentIndex];
+        
+        _currentIndex++;
+        
+        Console.WriteLine(result);
+        return Task.FromResult(result);
     }
 }

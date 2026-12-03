@@ -46,9 +46,19 @@ public static class QueueEndpoint
         endpoints.MapGet("/currentnumber", async (IQueueService queueService) =>
         {
             //Need to respond with current number in queue being dealt with
-            var currentNumber = await queueService.GetCurrentQueueNumberAsync();
+            try
+            {
+                var currentNumber = await queueService.GetCurrentQueueNumberAsync();
+                return Results.Ok(currentNumber);
+            }
+            catch (Exception exceptionFromQueueService)
+            {
+                Console.WriteLine(exceptionFromQueueService.Message);
+                return Results.BadRequest("Error occured while trying to get current queue number. No more queue numbers available.");
+            }
+            //var currentNumber = await queueService.GetCurrentQueueNumberAsync();
             
-            return Results.Ok(currentNumber);
+            //return Results.Ok(currentNumber);
         });
         
         
