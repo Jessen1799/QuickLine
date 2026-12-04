@@ -1,25 +1,27 @@
 ﻿using QuickLine.Application.Interfaces;
+using QuickLine.Domain.Models;
+using static System.DateTime;
 
 namespace QuickLine.API.Endpoints;
-
+    /**
+     * These endpoints handle all reservation calls to the database
+    */
 public static class ReservationEndpoint
 {
-    /**
-- These endpoints handle all reservation calls to the server
-  */
     public static IEndpointRouteBuilder MapReservation(this IEndpointRouteBuilder endpoints)
     {
         //Post reservation to the database - used by user
-        endpoints.MapPost("/post/reservation", async (int reservations, IReservationService reservationService) =>
+        endpoints.MapPost("/post/reservation", async (Reservation reservation, IReservationService reservationService) =>
         {
-            //Validate that reservations aren't less than zero
-            if (reservations < 0)
+            
+            //Validate that reservation is made today
+            if (reservation.reservationDate.Date != Today)
             {
-                return Results.BadRequest("Reservations are less than zero");
+                return Results.BadRequest("Old reservation");
             }
             
-            //Post today's reservations to the database
-            var result = await reservationService.CreateReservations(reservations);
+            //Passes today's reservation to service layer
+            var result = await reservationService.CreateReservationAsync(reservation);
             
             //Validates if post was successful
             if (!result)
@@ -35,17 +37,8 @@ public static class ReservationEndpoint
         endpoints.MapGet("/get/reservation", async (IReservationService reservationService) =>
         {
             //Fetches reservations from the database
-            try
-            {
-                var result = await reservationService.GetReservations();
-                return Results.Ok(result);
-            }
-            //Validates if get was successful
-            catch (Exception)
-            {
-                return Results.Problem("Couldn't fetch reservations");
-            }
-
+            var result = await reservationService.GetTodaysReservationAsync();
+            return Results.Ok(result);
         });
 
         return endpoints;

@@ -1,8 +1,10 @@
-﻿namespace QuickLine.Application.Interfaces;
+﻿using QuickLine.Domain.Models;
+
+namespace QuickLine.Application.Interfaces;
 
 public interface IReservationService
 {
-    public Task<bool> CreateReservations(int reservation);
+    Task<bool> CreateReservationAsync(Reservation reservation);
 
-    public Task<int> GetReservations();
+    Task<List<Reservation>> GetTodaysReservationAsync();
 }
