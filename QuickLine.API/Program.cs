@@ -1,9 +1,12 @@
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
 using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints;
 using QuickLine.Application.Interfaces;
 using QuickLine.Application.Services;
 using QuickLine.Domain.Constants;
 using QuickLine.Infrastructure.Repositories;
+using QuickLine.Infrastructure.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,10 +20,13 @@ builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
 builder.Services.AddSingleton<IQueueRepository, MongoQueueRepository>();
 #endregion
 
-#region Registration of services in DI-container
-builder.Services.AddSingleton<IUserService, UserService>();
-builder.Services.AddSingleton<IReservationService, ReservationService>();
-builder.Services.AddSingleton<IQueueService, QueueService>();
+#region Registration of MongoDB in DI-container
+builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("MongoSettings"));
+builder.Services.AddSingleton<IMongoClient>(sp =>
+{
+    var settings = sp.GetRequiredService<IOptions<MongoSettings>>().Value;
+    return new MongoClient(settings.ConnectionString);
+});
 #endregion
 
 #region Registration of Authentication and Authorization in DI-container
@@ -56,6 +62,11 @@ builder.Services.AddAuthorization(policyBuilder =>
 
 #endregion
 
+#region Registration of services in DI-container
+builder.Services.AddSingleton<IUserService, UserService>();
+builder.Services.AddSingleton<IReservationService, ReservationService>();
+builder.Services.AddSingleton<IQueueService, QueueService>();
+#endregion
 
 var app = builder.Build();
 
