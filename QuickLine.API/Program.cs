@@ -12,7 +12,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 #region Registration of repositories in DI-container
-builder.Services.AddSingleton<IUserRepository, MongoUserRepository>();
+//builder.Services.AddSingleton<IUserRepository, MongoUserRepository>();
+builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
 builder.Services.AddSingleton<IQueueRepository, MongoQueueRepository>();
 #endregion
 
@@ -53,7 +54,6 @@ builder.Services.AddAuthorization(policyBuilder =>
     });
 });
 
-
 #endregion
 
 
@@ -62,8 +62,8 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwaggerUI();
     app.MapOpenApi();
+    app.UseSwaggerUI(options => { options.SwaggerEndpoint("/openapi/v1.json", "QuickLine API V1"); });
 }
 
 //OBS: NEEDS TO RUN BEFORE ENDPOINT!
@@ -71,9 +71,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 //Handles the mapping from our extension method
+app.MapReservation();
 app.MapQueue();
-
-
-
 app.MapAuthentication();
+
+
 app.Run();
