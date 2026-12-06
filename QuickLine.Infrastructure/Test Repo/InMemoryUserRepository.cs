@@ -6,7 +6,7 @@ namespace QuickLine.Infrastructure.Repositories;
 public class InMemoryUserRepository : IUserRepository
 {
     private readonly List<User> _users = new();
-    public Task<bool> CreateUserAsync(User user)
+    public Task CreateUserAsync(User user)
     {
         _users.Add(user);
         

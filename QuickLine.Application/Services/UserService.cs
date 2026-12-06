@@ -23,7 +23,7 @@ public class UserService : IUserService
         var existingUser = await _userRepository.ReadUserByEmailAsync(email);
         
         //Validate result
-        //if exist, throw false
+        //if user exist, throw false
         if (existingUser != null)
         {
             return false;
@@ -33,9 +33,9 @@ public class UserService : IUserService
         var user = new User(email, password, Role.User);
         
         //Save user to database
-        var  result = await _userRepository.CreateUserAsync(user);
-        //Check result 
-        return result;
+        await _userRepository.CreateUserAsync(user);
+        //return true 
+        return true;
     }
 
 
@@ -56,9 +56,9 @@ public class UserService : IUserService
         var user = new User(email, password, Role.User);
         
         //Save Admin to database
-        var  result = await _userRepository.CreateUserAsync(user);
+        await _userRepository.CreateUserAsync(user);
         //Check result 
-        return result;
+        return true;
     }
 
 
