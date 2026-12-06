@@ -30,7 +30,7 @@ public class UserService : IUserService
         }
         
         //Create User object with user role
-        var user = new User(email, password, Role.User);
+        var user = User.Factory.CreateUser(email, password);
         
         //Save user to database
         var  result = await _userRepository.CreateUserAsync(user);
@@ -53,7 +53,7 @@ public class UserService : IUserService
         }
         
         //Create User object with admin role
-        var user = new User(email, password, Role.User);
+        var user = User.Factory.CreateAdmin(email, password);
         
         //Save Admin to database
         var  result = await _userRepository.CreateUserAsync(user);

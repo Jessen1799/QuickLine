@@ -1,7 +1,7 @@
 ﻿using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Models;
 
-namespace QuickLine.Infrastructure.Repositories;
+namespace QuickLine.Infrastructure.Test_Repo;
 
 public class InMemoryUserRepository : IUserRepository
 {
@@ -22,6 +22,7 @@ public class InMemoryUserRepository : IUserRepository
 
     public Task<List<User>> GetAllUsersAsync()
     {
-        return Task.FromResult(_users);
+        //Create a Copy of the list
+        return Task.FromResult(_users.ToList());
     }
 }
