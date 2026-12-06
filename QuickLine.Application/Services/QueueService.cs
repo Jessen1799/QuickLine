@@ -13,29 +13,35 @@ public class QueueService : IQueueService
     
     private IQueueRepository repository;
 
+    
+    
     //Dependency injection with Dependency inversion principle. QueueService depends on the abstraction layer: IQueueRepository.
     public QueueService(IQueueRepository queueRepository)
     {
         repository = queueRepository;
     }
+    
+    public QueueService(){}
+    
+    
     /// <summary>
     /// Method validates the input from client to secure its a valid number.
     /// Invokes repository to handle the communication with database and returns a boolean for API.
     /// </summary>
     /// <param name="totalQueueNumber"></param>
     /// <returns></returns>
-    public Task<bool> RegisterQueuelistAsync(int totalQueueNumber)
+    public async Task<bool> RegisterQueuelistAsync(int totalQueueNumber)
     {
         //Validate input from client
         //Return false if not valid
         //Invoke repository method so the queue number is stored in db.
-        //Returns true if sucess.
+        //Returns true if success.
         
         if (totalQueueNumber < 0)
         {
-            return Task.FromResult(false);
+            return false;
         }
-        var result = repository.CreateQueuelistAsync(totalQueueNumber);
+        var result = await repository.CreateQueuelistAsync(totalQueueNumber);
 
         return result;
     }
@@ -45,22 +51,23 @@ public class QueueService : IQueueService
     /// to represent the clients position in queue and returns the number to client.
     /// </summary>
     /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
     public Task<int> GetNewQueueNumberAsync()
     {
+        //Skal den overhovedet være async? Intet at awaite 
         //Generate a new number
         //currentNumber = 0;
         //Count number up each time
         //stars on 1 after count
         _currentNumber++;
         //Add the number to the list each time its invoked.
-        _inMemoryQueueList.Add(_currentNumber);
+         _inMemoryQueueList.Add(_currentNumber);
         
         return Task.FromResult(_currentNumber);
     }
 
     public Task<int> GetCurrentQueueNumberAsync()
     {
+        //Skal den være async? intet awaitable.
         //First time its called it need to be index 0
         //Which will be 1
         //Then remove the number looked at which is also 1
@@ -70,6 +77,7 @@ public class QueueService : IQueueService
         {
             throw new Exception("Index out of range in list _inMemoryQueueList");
         }
+        
         var result = _inMemoryQueueList[_currentIndex];
         
         _currentIndex++;
