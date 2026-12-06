@@ -7,6 +7,7 @@ using QuickLine.Application.Services;
 using QuickLine.Domain.Constants;
 using QuickLine.Infrastructure.Repositories;
 using QuickLine.Infrastructure.Settings;
+using QuickLine.Infrastructure.Test_Repo;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +48,7 @@ builder.Services.AddAuthorization(policyBuilder =>
     {
         policy
             .RequireAuthenticatedUser()
-            .RequireRole(Role.User);
+            .RequireRole(Roles.User);
     });
     
     
@@ -56,7 +57,7 @@ builder.Services.AddAuthorization(policyBuilder =>
     {
         policy
             .RequireAuthenticatedUser()
-            .RequireRole(Role.Admin);
+            .RequireRole(Roles.Admin);
     });
 });
 
