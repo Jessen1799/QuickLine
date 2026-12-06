@@ -1,10 +1,22 @@
-﻿using QuickLine.Application.Interfaces;
+﻿using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Models;
+using QuickLine.Infrastructure.Settings;
 
 namespace QuickLine.Infrastructure.Repositories;
 
 public class MongoReservationRepository : IReservationRepository
 {
+    
+    private readonly IMongoCollection<Reservation> _reservation;
+    public MongoReservationRepository(IMongoClient mongoClient, IOptions<MongoSettings> quickLineDb)
+    {
+        var mongoDb = mongoClient.GetDatabase(quickLineDb.Value.DatabaseName);
+        _reservation = mongoDb.GetCollection<Reservation>(quickLineDb.Value.ReservationsCollection);
+    }  
+    
+    
     public Task<bool> PostReservationAsync(Reservation reservation)
     {
         try
