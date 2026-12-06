@@ -15,18 +15,30 @@ public class MongoUserRepository : IUserRepository
         _users = mongoDb.GetCollection<User>(quickLineDb.Value.UsersCollectionName);
     }
 
-    public Task<bool> CreateUserAsync(User user)
+    public async Task CreateUserAsync(User user)
     {
-        throw new NotImplementedException();
+        //insert user into database 
+        await _users.InsertOneAsync(user);
     }
 
-    public Task<User?> ReadUserByEmailAsync(string userEmail)
+    public async Task<User?> ReadUserByEmailAsync(string userEmail)
     {
-        throw new NotImplementedException();
+        //Find user from database using mail
+        var user = await _users.Find(userDb => userDb.Email == userEmail).FirstOrDefaultAsync();
+        
+        //Check if user is null, throw return null
+        if (user == null)
+        {
+            return null;
+        }
+        
+        //return user 
+        return user;
     }
 
-    public Task<List<User>> GetAllUsersAsync()
+    public async Task<List<User>> GetAllUsersAsync()
     {
-        throw new NotImplementedException();
+        //Get all user with an empty filter
+        return await _users.Find(user => true).ToListAsync();
     }
 }

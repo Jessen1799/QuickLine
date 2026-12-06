@@ -16,51 +16,39 @@ public class UserService : IUserService
         _userRepository = userRepository;
     }
     
-    //A method for storing a new User to the database
-    public async Task<bool> RegisterUserAsync(string email, string password)
+    //A method for storing a new User/Admin to the database
+    public async Task<bool> RegisterUserAsync(string email, string password, string role)
     {
         //check if user already exists based on email.
         var existingUser = await _userRepository.ReadUserByEmailAsync(email);
         
         //Validate result
-        //if exist, throw false
+        //if user exist, return false
         if (existingUser != null)
         {
             return false;
         }
-        
-        //Create User object with user role
-        var user = new User(email, password, Role.User);
+
+        //Create User object with user rol
+        User newUser;
+        switch (role)
+        {
+            case Roles.User:
+                newUser = User.Factory.CreateUser(email, password);
+                break;
+            case Roles.Admin:
+                newUser = User.Factory.CreateAdmin(email, password);
+                break;
+            default:
+                throw new ArgumentException("Unknown role");
+        }
         
         //Save user to database
-        var  result = await _userRepository.CreateUserAsync(user);
-        //Check result 
-        return result;
+        await _userRepository.CreateUserAsync(newUser);
+        //return true 
+        return true;
     }
-
-
-    //A method for storing a new Admin to the database
-    public async Task<bool> RegisterAdminAsync(string email, string password)
-    {
-        //check if admin already exists based on email.
-        var existingUser = await _userRepository.ReadUserByEmailAsync(email);
-        
-        //Validate result
-        //if exist, throw false
-        if (existingUser != null)
-        {
-            return false;
-        }
-        
-        //Create User object with admin role
-        var user = new User(email, password, Role.User);
-        
-        //Save Admin to database
-        var  result = await _userRepository.CreateUserAsync(user);
-        //Check result 
-        return result;
-    }
-
+    
 
     // a method for validating a User from the database
     public async Task<(User? User, bool Success)> ValidateUserAsync(string email, string password)
