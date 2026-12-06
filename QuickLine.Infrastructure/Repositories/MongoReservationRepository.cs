@@ -17,22 +17,24 @@ public class MongoReservationRepository : IReservationRepository
     }  
     
     
-    public Task<bool> PostReservationAsync(Reservation reservation)
+    //Post reservation passed on by reservation service
+    public async Task<bool> PostReservationAsync(Reservation reservation)
     {
         try
         {
-
+            await _reservation.InsertOneAsync(reservation);
+            return true;
         }
         catch (Exception e)
         {
             Console.WriteLine(e);
-            throw;
+            return false;
         }
-        throw new NotImplementedException();
     }
 
     public Task<List<Reservation>> GetReservationsAsync()
     {
+        
         try
         {
 
