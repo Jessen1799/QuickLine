@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints.DTO;
 using QuickLine.Application.Interfaces;
+using QuickLine.Domain.Constants;
 
 namespace QuickLine.API.Endpoints;
  
@@ -17,38 +18,59 @@ public static class AuthEndpoint
         //Post for registering a User to the system
         endpoints.MapPost("/register/user", async (UserDTO userDto, IUserService userService) =>
         {
-            //call UserService to register user
-            var result = await userService.RegisterUserAsync(userDto.Email, userDto.Password);
-            
-            //check result of the registration
-            if (!result)
+            try
             {
-                return Results.BadRequest("Failed to register user");
+                //call UserService to register user
+                var result = await userService.RegisterUserAsync(userDto.Email, userDto.Password, Roles.User);
+            
+                //check result of the registration
+                if (!result)
+                {
+                    return Results.BadRequest("Failed to register user");
+                }
+            
+                return Results.Ok("Register successful");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex);
+                return Results.BadRequest(ex.Message);
             }
             
-            return Results.Ok("Register successful");
         }).AllowAnonymous();
         
         
         //Post for registering an Admin to the system
         endpoints.MapPost("/register/admin", async (UserDTO userDto, IUserService userService) =>
         {
-            //call UserService to register user
-            var result = await userService.RegisterAdminAsync(userDto.Email, userDto.Password);
-            
-            //check result of the registration
-            if (!result)
+            try
             {
-                return Results.BadRequest("Failed to register user");
+                //call UserService to register user
+                var result = await userService.RegisterUserAsync(userDto.Email, userDto.Password, Roles.Admin);
+            
+                //check result of the registration
+                if (!result)
+                {
+                    return Results.BadRequest("Failed to register user");
+                }
+            
+                return Results.Ok("Register successful");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex);
+                return Results.BadRequest(ex.Message);
             }
             
-            return Results.Ok("Register successful");
+           
         }).RequireAuthorization(AuthPolicy.AdminOnly);
         
-        //Get for getting all Users and Admins from  the database
+        //Get for getting all Users and Admins from the database
         endpoints.MapGet("/users", async (IUserService userService ) =>
         {
             var users = await userService.GetAllUsersAsync();
+            
+            return Results.Ok(users);
 
         }).RequireAuthorization(AuthPolicy.AdminOnly); 
         
