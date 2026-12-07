@@ -2,10 +2,12 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using AdminFrontend.ViewModels;
-using AdminFrontend.Views;
+using QuickLine.AdminFrontend.ViewModels;
+using QuickLine.AdminFrontend.Views;
+using QuickLine.AdminFrontend.ViewModels;
+using QuickLine.AdminFrontend.Views;
 
-namespace AdminFrontend;
+namespace QuickLine.AdminFrontend;
 
 /// <summary>
 /// Given a view model, returns the corresponding view if possible.

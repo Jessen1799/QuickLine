@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using AdminFrontend;
+using QuickLine.AdminFrontend;
 using QuickLine.AdminFrontend;
 using QuickLine.AdminFrontend.ViewModels;
 using QuickLine.AdminFrontend.Interfaces;

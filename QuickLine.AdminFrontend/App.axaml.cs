@@ -1,15 +1,19 @@
 using System;
-using AdminFrontend.Interfaces;
-using AdminFrontend.Services;
+using QuickLine.AdminFrontend.Interfaces;
+using QuickLine.AdminFrontend.Services;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using AdminFrontend.ViewModels;
-using AdminFrontend.Views;
+using QuickLine.AdminFrontend.ViewModels;
+using QuickLine.AdminFrontend.Views;
 using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
+using QuickLine.AdminFrontend.Interfaces;
+using QuickLine.AdminFrontend.Services;
+using QuickLine.AdminFrontend.ViewModels;
+using QuickLine.AdminFrontend.Views;
 
-namespace AdminFrontend;
+namespace QuickLine.AdminFrontend;
 
 public partial class App : Application
 {
