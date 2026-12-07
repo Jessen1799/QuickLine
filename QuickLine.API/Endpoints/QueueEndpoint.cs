@@ -37,7 +37,7 @@ public static class QueueEndpoint
             //queueService class handles logic
             //Returns a number
             //Responds to client with an int which is the unique number in queue.
-            var result = await queueService.GetNewQueueNumberAsync();
+            var result = queueService.GetNewQueueNumber();
             
             return Results.Ok(result);
         });
@@ -48,7 +48,7 @@ public static class QueueEndpoint
             //Need to respond with current number in queue being dealt with
             try
             {
-                var currentNumber = await queueService.GetCurrentQueueNumberAsync();
+                var currentNumber = queueService.GetCurrentQueueNumber();
                 return Results.Ok(currentNumber);
             }
             catch (Exception exceptionFromQueueService)
