@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AdminFrontend;
+namespace QuickLine.AdminFrontend;
 
 public partial class User : ObservableObject
 {

@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace AdminFrontend;
+namespace QuickLine.AdminFrontend;
 
 sealed class Program
 {
