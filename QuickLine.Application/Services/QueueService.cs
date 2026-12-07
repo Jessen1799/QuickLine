@@ -46,7 +46,7 @@ public class QueueService : IQueueService
     /// </summary>
     /// <returns></returns>
     /// <exception cref="NotImplementedException"></exception>
-    public Task<int> GetNewQueueNumberAsync()
+    public int GetNewQueueNumber()
     {
         //Generate a new number
         //currentNumber = 0;
@@ -55,11 +55,11 @@ public class QueueService : IQueueService
         _currentNumber++;
         //Add the number to the list each time its invoked.
         _inMemoryQueueList.Add(_currentNumber);
-        
-        return Task.FromResult(_currentNumber);
+
+        return _currentNumber;
     }
 
-    public Task<int> GetCurrentQueueNumberAsync()
+    public int GetCurrentQueueNumber()
     {
         //First time its called it need to be index 0
         //Which will be 1
@@ -75,6 +75,6 @@ public class QueueService : IQueueService
         _currentIndex++;
         
         Console.WriteLine(result);
-        return Task.FromResult(result);
+        return result;
     }
 }
