@@ -45,7 +45,7 @@ public class UserService : IUserService
         
         //Save user to database
         await _userRepository.CreateUserAsync(newUser);
-        //return true 
+        
         return true;
     }
     

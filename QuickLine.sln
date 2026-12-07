@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickLine.Application", "Qu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickLine.Infrastructure", "QuickLine.Infrastructure\QuickLine.Infrastructure.csproj", "{646FE109-20FC-4778-976A-F34B21F4D66C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickLine.Test", "QuickLine.Test\QuickLine.Test.csproj", "{66F9B313-4586-466D-BEE6-DC86AAC0347D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,5 +37,9 @@ Global
 		{646FE109-20FC-4778-976A-F34B21F4D66C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{646FE109-20FC-4778-976A-F34B21F4D66C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{646FE109-20FC-4778-976A-F34B21F4D66C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66F9B313-4586-466D-BEE6-DC86AAC0347D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66F9B313-4586-466D-BEE6-DC86AAC0347D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66F9B313-4586-466D-BEE6-DC86AAC0347D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66F9B313-4586-466D-BEE6-DC86AAC0347D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
