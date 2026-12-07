@@ -12,6 +12,8 @@ public class InMemoryQueueRepository : IQueueRepository
         mockDB.Add(totalQueueNumber);
         //Method returns a boolean
         //Return boolean true.
+        
+        //Debug purposes.
         foreach (var item in mockDB)
         {
             Console.WriteLine(item);

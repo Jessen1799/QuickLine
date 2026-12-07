@@ -3,8 +3,12 @@ using QuickLine.Infrastructure.Test_Repo;
 
 namespace QuickLine.Test.Queue;
 
+/// <summary>
+/// Class contains tests that validate expected results and expected functionality.
+/// </summary>
 public class QueueServiceTesting
 {
+    
     private InMemoryQueueRepository _queueRepository;
     private QueueService _service;
     
@@ -14,6 +18,11 @@ public class QueueServiceTesting
         _queueRepository = new InMemoryQueueRepository();
         _service = new QueueService(_queueRepository);
     }
+    
+    /// <summary>
+    /// Tests if methods functionality acts as expected.
+    /// Specifically functionality: Validation and whether it returns the correct boolean.
+    /// </summary>
     [Test]
     public async Task RegisterQueuelistAsync_ReturnTrueOnSuccess()
     {
@@ -30,11 +39,16 @@ public class QueueServiceTesting
         Assert.That(result, Is.True);
     }
     
+    
+    /// <summary>
+    /// Tests if methods functionality acts as expected.
+    /// Specifically functionality: Validation and whether it returns the correct boolean.
+    /// </summary>
     [Test]
     public async Task RegisterQueuelistAsync_ReturnFalseOnFailure()
     {
         //Using triple A method to setup test.
-        //Need to test if method is given a valid number "totalQueueNumber" and returns true upon success.
+        //Need to test if method is given an invalid number "totalQueueNumber" and returns false upon failure.
         
         //Arrange
         //Total queue number we want to upload
@@ -47,6 +61,9 @@ public class QueueServiceTesting
         Assert.That(result, Is.False);
     }
     
+    /// <summary>
+    /// Tests if method can increment variable correct and return the number.
+    /// </summary>
     [Test]
     public void GetNewQueueNumber_ReturnsOneNewNumber()
     {
@@ -54,8 +71,6 @@ public class QueueServiceTesting
         //Test to see if method generates a number and returns the expected number.
         
         //Arrange
-        
-        
         var actualResult = 0;
         var expectedResult = 1;
         
@@ -67,6 +82,9 @@ public class QueueServiceTesting
     }
     
     
+    /// <summary>
+    /// Tests functionality in flow with client making several invokes.
+    /// </summary>
     [Test]
     public void GetNewQueueNumber_ContinuesToIncrementCorrectly()
     {
@@ -74,7 +92,6 @@ public class QueueServiceTesting
         //Test to see if method increments as expected.
         
         //Arrange
-        
         var expectedResultOne = 1;
         var expectedResultTwo = 2;
         var expectedResultThree = 3;
@@ -90,13 +107,18 @@ public class QueueServiceTesting
         Assert.That(actualResultThree, Is.EqualTo(expectedResultThree));
     }
     
+    
+    /// <summary>
+    /// This test tests 2 components together. Purpose is to see if method flow works.
+    /// It generates a number by incrementing a variable and stores in the in memory list.
+    /// Then gets the element on on the asked for index.
+    /// </summary>
     [Test]
     public void GetCurrentQueueNumber_ReturnsIntOnSuccess()
     {
         //Using triple A method to setup test.
         //Test to see if method generates new queue number and adds to list correctly.
         //Also tests if list can be accessed as expected on the correct index.
-        
         
         //Arrange
         var expectedResult = 1;
@@ -113,6 +135,11 @@ public class QueueServiceTesting
         
     }
     
+    
+    /// <summary>
+    /// Tests to see if method throws an exception as expected when list doesn't contain elements
+    /// or if index is higher or equal to in memory list length.
+    /// </summary>
     [Test]
     public Task GetCurrentQueueNumberAsync_ThrowsExceptionWhenListContainsNoElements()
     {
