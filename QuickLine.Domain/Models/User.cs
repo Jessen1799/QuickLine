@@ -35,7 +35,7 @@ public class User
             => new User(email, password, Roles.User);
 
         public static User CreateAdmin(string email, string password)
-            => new User(email, password, Roles.User);
+            => new User(email, password, Roles.Admin);
 
     }
     
