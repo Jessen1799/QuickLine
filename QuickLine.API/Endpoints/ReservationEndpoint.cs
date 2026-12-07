@@ -11,14 +11,12 @@ public static class ReservationEndpoint
     public static IEndpointRouteBuilder MapReservation(this IEndpointRouteBuilder endpoints)
     {
         //Post reservation to the database - used by user
-        endpoints.MapPost("/post/reservation", async (Reservation reservation, IReservationService reservationService) =>
+        endpoints.MapPost("/post/reservation", async (IReservationService reservationService) =>
         {
-            
-            //Validate that reservation is made today
-            if (reservation.reservationDate.Date != Today)
-            {
-                return Results.BadRequest("Old reservation");
-            }
+            Reservation reservation = new Reservation();
+
+            //Sets datetime of client-made reservation to a defined time format to ensure uniformity across timezones
+            reservation.reservationDate = UtcNow.Date;
             
             //Passes today's reservation to service layer
             var result = await reservationService.CreateReservationAsync(reservation);
