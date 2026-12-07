@@ -24,18 +24,18 @@ public class QueueService : IQueueService
     /// </summary>
     /// <param name="totalQueueNumber"></param>
     /// <returns></returns>
-    public Task<bool> RegisterQueuelistAsync(int totalQueueNumber)
+    public async Task<bool> RegisterQueuelistAsync(int totalQueueNumber)
     {
         //Validate input from client
         //Return false if not valid
-        //Invoke repository method so the queue number is stored in db.
-        //Returns true if sucess.
+        //Invoke interface method that uploads to db.
+        //Returns true if success.
         
         if (totalQueueNumber < 0)
         {
-            return Task.FromResult(false);
+            return false;
         }
-        var result = repository.CreateQueuelistAsync(totalQueueNumber);
+        var result = await repository.CreateQueuelistAsync(totalQueueNumber);
 
         return result;
     }
