@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http;
 using QuickLine.AdminFrontend.Interfaces;
 using QuickLine.AdminFrontend.Services;
 using Avalonia;
@@ -51,6 +52,9 @@ public partial class App : Application
         var servies = new ServiceCollection();
 
         servies.AddSingleton<INavigationService, NavigationService>();
+        servies.AddSingleton<IConnectionService, ConnectionService>();
+        servies.AddSingleton<HttpClient>();
+        servies.AddSingleton<IReservationInfoService, ReservationInfoService>();
         servies.AddSingleton<AdminViewModel>();
         servies.AddSingleton<MainViewModel>();
         

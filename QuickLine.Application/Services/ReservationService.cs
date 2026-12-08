@@ -24,9 +24,6 @@ public class ReservationService : IReservationService
             return false;
         }
         
-        //Set reservation date and time to current date and time
-        reservation.reservationDate = DateTime.UtcNow;
-        
         return await _reservationRepository.PostReservationAsync(reservation);
     }
 

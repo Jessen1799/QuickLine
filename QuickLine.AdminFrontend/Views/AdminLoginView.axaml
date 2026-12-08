@@ -1,8 +1,71 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="QuickLine.AdminFrontend.Views.AdminLoginView">
-    Welcome to Avalonia!
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:QuickLine.AdminFrontend.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="QuickLine.AdminFrontend.Views.AdminLoginView"
+        x:DataType="vm:AdminLoginViewModel">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:AdminLoginViewModel />
+    </Design.DataContext>
+
+    <Grid HorizontalAlignment="Center">
+        
+        <StackPanel 
+            VerticalAlignment="Center">
+            
+            <!-- Logo and header -->
+            
+            <Image 
+                Margin="20" 
+                Height="150" 
+                Width="150" 
+                Source="/Assets/1bebcdc1aaf582664f9507d51d3e72de.jpeg"/>
+            <TextBlock 
+                Text="QuickLine" 
+                FontSize="30" 
+                FontWeight="Bold" 
+                HorizontalAlignment="Center" 
+                Margin="0,0,0,100"/>
+            
+            <!-- Data fields -->
+            
+            <TextBox 
+                PlaceholderText="Email" 
+                Margin="0,0,0,40"
+                Text="{Binding User.Email}"/>
+            <TextBox 
+                PlaceholderText="Password" 
+                Margin="0,0,0,40"
+                Text="{Binding User.Password}"/>
+            
+            <!-- Login -->
+            
+            <Button  
+                HorizontalAlignment="Center"
+                Command="{Binding LoginCommand}"
+                Margin="0,0,0,30">
+                Login
+            </Button>
+            
+            <!-- Create user -->
+            
+            <TextBlock 
+                Text="Not a user yet?" 
+                HorizontalAlignment="Center">
+                <InlineUIContainer>
+                    <HyperlinkButton 
+                        Content="Create!"
+                        Padding="0"
+                        Margin="5,0,0,-4"
+                        Command="{Binding CreateAdminCommand}"/>
+                </InlineUIContainer>
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+
 </UserControl>
