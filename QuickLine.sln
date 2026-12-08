@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickLine.Test", "QuickLine
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickLine.AdminFrontend", "QuickLine.AdminFrontend\QuickLine.AdminFrontend.csproj", "{1F4C6A0B-402B-4D05-93E9-10CF407CA4E2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickLine.DisplayScreen", "QuickLine.DisplayScreen\QuickLine.DisplayScreen.csproj", "{08F99237-3AB1-4A15-A0D7-7279E10BF5A2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -47,5 +49,9 @@ Global
 		{1F4C6A0B-402B-4D05-93E9-10CF407CA4E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1F4C6A0B-402B-4D05-93E9-10CF407CA4E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1F4C6A0B-402B-4D05-93E9-10CF407CA4E2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08F99237-3AB1-4A15-A0D7-7279E10BF5A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08F99237-3AB1-4A15-A0D7-7279E10BF5A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08F99237-3AB1-4A15-A0D7-7279E10BF5A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08F99237-3AB1-4A15-A0D7-7279E10BF5A2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
