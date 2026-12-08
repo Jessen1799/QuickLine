@@ -1,4 +1,5 @@
 ﻿using QuickLine.Application.Interfaces;
+using QuickLine.Domain.Models;
 
 namespace QuickLine.Application.Services;
 
@@ -28,14 +29,19 @@ public class QueueService : IQueueService
     {
         //Validate input from client
         //Return false if not valid
+        //Initialize Queue object
         //Invoke interface method that uploads to db.
         //Returns true if success.
         
         if (totalQueueNumber < 0)
         {
             return false;
-        }
-        var result = await repository.CreateQueuelistAsync(totalQueueNumber);
+        } 
+        
+        var queue = new Queue(totalQueueNumber);
+        queue.CreatedAt = DateTime.Now;
+        
+        var result = await repository.CreateQueuelistAsync(queue);
 
         return result;
     }
@@ -59,6 +65,12 @@ public class QueueService : IQueueService
         return _currentNumber;
     }
 
+    /// <summary>
+    /// Method gets number(element) in list based of what current index is.
+    /// Counters up variable '_currentIndex'
+    /// </summary>
+    /// <returns>Element of type int ( Current number in queue )</returns>
+    /// 
     public int GetCurrentQueueNumber()
     {
         //First time its called it need to be index 0
@@ -74,7 +86,6 @@ public class QueueService : IQueueService
         
         _currentIndex++;
         
-        Console.WriteLine(result);
         return result;
     }
 }
