@@ -3,6 +3,133 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="QuickLine.AdminFrontend.Views.AdminView">
-    Welcome to Avalonia!
+             x:Class="QuickLine.AdminFrontend.Views.AdminView"
+             xmlns:viewModels="clr-namespace:QuickLine.AdminFrontend.ViewModels"
+             x:DataType="viewModels:AdminViewModel">
+
+
+    <Grid HorizontalAlignment="Stretch" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,*,Auto">
+        <Grid Grid.Row="0" >
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                
+                <!-- User icon and information -->
+                
+                <Image
+                    Source="../Assets/Sample_User_Icon.png"
+                    Height="40"
+                    Width="40"
+                    HorizontalAlignment="Left">
+                </Image>
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                    <TextBlock
+                        Text="{Binding User.Email}"
+                        VerticalAlignment="Bottom"
+                        Margin="5,0,0,0" />
+                    <TextBlock
+                        VerticalAlignment="Top">
+                        <InlineUIContainer>
+                            <HyperlinkButton
+                                Content="Logout!"
+                                Padding="0"
+                                Margin="5,0,0,0"
+                                FontSize="12"
+                                Command="{Binding LogoutCommand}" />
+                        </InlineUIContainer>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+            
+            <!-- Header and logo-->
+            
+            <TextBlock
+                Text="QuickLine"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="20"
+                FontWeight="Bold"></TextBlock>
+            <Image
+                Source="../Assets/1bebcdc1aaf582664f9507d51d3e72de.jpeg"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Height="40"
+                Width="40">
+            </Image>
+        </Grid>
+
+        <!-- Top line divider -->
+        
+        <StackPanel Grid.Row="1"
+                    Orientation="Vertical">
+            <Border Height="2" Background="Black" HorizontalAlignment="Stretch" Margin="1"/>
+        </StackPanel>
+
+        <!-- Queue display -->
+        
+        <TextBlock Grid.Row="2"
+                   Text="Queue empty"
+                   IsVisible="True" />
+        <TextBlock Grid.Row="2"
+                   Text="Current Number:"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center" />
+        <TextBlock Grid.Row="3"
+                   Text="This is clearly the queue number"
+                   Margin="0,20,0,0"
+                   HorizontalAlignment="Center">
+        </TextBlock>
+        <Button Grid.Row="4"
+                HorizontalAlignment="Center"
+                Height="110"
+                Width="110"
+                Margin="0,40,0,0"
+                CornerRadius="55"
+                Content="Next number"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"/>
+        <Button Grid.Row="5"
+                HorizontalAlignment="Right"
+                IsVisible="{Binding QueueStopped}"
+                Command="{Binding StartQueueCommand}"
+                Content="Start queue">
+        </Button>
+        <Button Grid.Row="5"
+                HorizontalAlignment="Right"
+                IsVisible="{Binding QueueRunning}"
+                Command="{Binding StopQueueCommand}"
+                Content="Stop queue">
+        </Button>
+        
+        <!-- Center line divider -->
+        
+        <StackPanel Grid.Row="6"
+                    Orientation="Vertical"
+                    Margin="0,20,0,0">
+            <Border Height="2" Background="Black" HorizontalAlignment="Stretch" Margin="1"/>
+        </StackPanel>
+
+        <!-- Reservation display -->
+        
+        <TextBlock Grid.Row="7"
+                   Text="Today's Reservations:"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center" />
+        <TextBlock Grid.Row="8"
+                   Text="{Binding TotalReservations}"
+                   Margin="0,20,0,0"
+                   HorizontalAlignment="Center">
+        </TextBlock>
+        <Button Grid.Row="9"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Height="110"
+                Width="110"
+                Margin="0,0,0,40"
+                CornerRadius="55"
+                Content="Checkout"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"/>
+    </Grid>
+
 </UserControl>

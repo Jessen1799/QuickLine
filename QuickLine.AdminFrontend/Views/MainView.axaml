@@ -2,8 +2,19 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:QuickLine.AdminFrontend.ViewModels"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="QuickLine.AdminFrontend.Views.MainView"
-        Title="MainView">
-    Welcome to Avalonia!
+        x:DataType="viewModels:MainViewModel"
+        Title="QuickLine">
+    
+    
+    <Grid RowDefinitions="*,Auto" Margin="10">
+        <TransitioningContentControl Content="{Binding CurrentPage}" >
+            <TransitioningContentControl.PageTransition>
+                <CrossFade Duration="0:0:0.55" />
+            </TransitioningContentControl.PageTransition>
+        </TransitioningContentControl>
+    </Grid>
+    
 </Window>

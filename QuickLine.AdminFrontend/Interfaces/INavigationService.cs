@@ -1,7 +1,4 @@
-﻿using QuickLine.AdminFrontend;
-using QuickLine.AdminFrontend;
-using QuickLine.AdminFrontend.ViewModels;
-using QuickLine.AdminFrontend.ViewModels;
+﻿using QuickLine.AdminFrontend.ViewModels;
 
 namespace QuickLine.AdminFrontend.Interfaces;
 
