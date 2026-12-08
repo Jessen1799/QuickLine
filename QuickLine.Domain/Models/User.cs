@@ -16,8 +16,11 @@ public class User
         //Check if email is null, whitespace or invalid
         if (string.IsNullOrWhiteSpace(email) || !IsValidEmail(email))
             throw new ArgumentException($"Invalid email address: {email}");
+        
+        if (string.IsNullOrWhiteSpace(password))
+            throw new ArgumentException("Invalid password format");
 
-        Email = email;
+        Email = email.ToLowerInvariant();
         Password = password;
         Role = role;
     }
