@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="QuickLine.DisplayScreen/App.axaml" value="QuickLine.DisplayScreen/QuickLine.DisplayScreen.csproj" />
+        <entry key="QuickLine.DisplayScreen/MainWindow.axaml" value="QuickLine.DisplayScreen/QuickLine.DisplayScreen.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
