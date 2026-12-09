@@ -34,6 +34,7 @@ public class UserServiceTest
         // Assert
         Assert.That(regResult, Is.True);
         Assert.That(readResult, Is.Not.Null);
+        Assert.That(readResult!.Id, Is.Not.EqualTo(Guid.Empty));
         Assert.That(readResult.Email, Is.EqualTo(email.ToLowerInvariant()));
         Assert.That(readResult.Password, Is.EqualTo(password));
         Assert.That(readResult.Role, Is.EqualTo(role));
@@ -58,6 +59,7 @@ public class UserServiceTest
         
         Assert.That(result, Is.False);
         Assert.That(users, Has.Count.EqualTo(1));
+        Assert.That(existingUser!.Id, Is.EqualTo(user.Id));
         Assert.That(existingUser, Is.Not.Null);
         Assert.That(existingUser.Password, Is.EqualTo(password));
         Assert.That(existingUser.Role, Is.EqualTo(Roles.User));

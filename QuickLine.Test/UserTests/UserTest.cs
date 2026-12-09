@@ -22,6 +22,7 @@ public class UserTest
         
         // Assert
         Assert.That(testUser, Is.Not.Null);
+        Assert.That(testUser.Id, Is.Not.EqualTo(Guid.Empty));
         Assert.That(testUser.Email, Is.EqualTo(expectedEmail));
         Assert.That(testUser.Password, Is.EqualTo(password));
         Assert.That(testUser.Role, Is.EqualTo(targetRole));
@@ -45,6 +46,7 @@ public class UserTest
         
         // Assert
         Assert.That(testUser, Is.Not.Null);
+        Assert.That(testUser.Id, Is.Not.EqualTo(Guid.Empty));
         Assert.That(testUser.Email, Is.EqualTo(expectedEmail));
         Assert.That(testUser.Password, Is.EqualTo(password));
         Assert.That(testUser.Role, Is.EqualTo(targetRole));
@@ -131,6 +133,21 @@ public class UserTest
 
         // Assert
         Assert.That(user.Email, Is.EqualTo("user@mail.com"));
+    }
+    
+    [Test]
+    public void CreateUser_WhenCreatingTwoUsers_GeneratesDifferentIds()
+    {
+        // Arrange
+        var email = "user@mail.com";
+        var password = "newPassword";
+
+        // Act
+        var user1 = User.Factory.CreateUser(email, password);
+        var user2 = User.Factory.CreateUser(email, password);
+
+        // Assert
+        Assert.That(user1.Id, Is.Not.EqualTo(user2.Id));
     }
     
 }
