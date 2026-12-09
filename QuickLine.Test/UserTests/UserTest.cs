@@ -103,9 +103,9 @@ public class UserTest
         // Arrange
         var email = "user@mail.com";
 
-        // Act & Assert
-        Assert.Throws<ArgumentException>(
-            () => User.Factory.CreateUser(email, password!));
+        // Act
+        // Assert
+        Assert.Throws<ArgumentException>(() => User.Factory.CreateUser(email, password!));
     }
     
     [TestCase(null)]
@@ -116,9 +116,9 @@ public class UserTest
         // Arrange
         var email = "admin@mail.com";
 
-        // Act & Assert
-        Assert.Throws<ArgumentException>(
-            () => User.Factory.CreateAdmin(email, password!));
+        // Act
+        // Assert
+        Assert.Throws<ArgumentException>(() => User.Factory.CreateAdmin(email, password!));
     }
     
     [Test]
