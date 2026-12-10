@@ -19,7 +19,9 @@ public class ConnectionService : IConnectionService
     public ConnectionService(HttpClient client)
     {
         _client = client;
-        _client.BaseAddress ??= new Uri("http://localhost:5082");
+        
+        //Defines the address to access
+        _client.BaseAddress = new Uri("http://localhost:5082");
     }
     
     public HttpClient GetClient()
