@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="QuickLine.AdminFrontend/App.axaml" value="QuickLine.AdminFrontend/QuickLine.AdminFrontend.csproj" />
+        <entry key="QuickLine.AdminFrontend/Views/AdminLoginView.axaml" value="QuickLine.AdminFrontend/QuickLine.AdminFrontend.csproj" />
+        <entry key="QuickLine.AdminFrontend/Views/AdminView.axaml" value="QuickLine.AdminFrontend/QuickLine.AdminFrontend.csproj" />
+        <entry key="QuickLine.AdminFrontend/Views/MainView.axaml" value="QuickLine.AdminFrontend/QuickLine.AdminFrontend.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
