@@ -1,4 +1,7 @@
 using Microsoft.Extensions.Options;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
+using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints;
@@ -16,15 +19,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 #region Registration of repositories in DI-container
-//builder.Services.AddSingleton<IUserRepository, MongoUserRepository>();
-builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
+builder.Services.AddSingleton<IUserRepository, MongoUserRepository>();
+//builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
 builder.Services.AddSingleton<IQueueRepository, MongoQueueRepository>();
 //builder.Services.AddSingleton<IReservationRepository, MongoReservationRepository>();
 builder.Services.AddSingleton<IReservationRepository, InMemoryReservationRepository>();
 #endregion
 
 #region Registration of MongoDB in DI-container
+BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
+
 builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("MongoSettings"));
+
 builder.Services.AddSingleton<IMongoClient>(sp =>
 {
     var settings = sp.GetRequiredService<IOptions<MongoSettings>>().Value;

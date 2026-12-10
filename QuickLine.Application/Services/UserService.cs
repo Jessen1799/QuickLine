@@ -19,6 +19,7 @@ public class UserService : IUserService
     //A method for storing a new User/Admin to the database
     public async Task<bool> RegisterUserAsync(string email, string password, string role)
     {
+        
         //check if user already exists based on email.
         var existingUser = await _userRepository.ReadUserByEmailAsync(email);
         
@@ -44,30 +45,26 @@ public class UserService : IUserService
         }
         
         //Save user to database
-        await _userRepository.CreateUserAsync(newUser);
-        
-        return true;
+        return await _userRepository.CreateUserAsync(newUser);;
     }
     
 
     // a method for validating a User from the database
-    public async Task<(User? User, bool Success)> ValidateUserAsync(string email, string password)
+    public async Task<User?> ValidateUserAsync(string email, string password)
     {
         //Check user exist in the databae
         var existingUser = await _userRepository.ReadUserByEmailAsync(email);
-        //return null and false and if User not in the database
-        if (existingUser == null)
-        {
-            return (null, false);
-        }
+        
+        //return null if User not in the database
         //Validate user password
-        //return null and false and if User not in the database
-        if (password != existingUser.Password)
+        //return null if password does not match
+        if (existingUser == null || existingUser.Password != password)
         {
-            return (null, false);
+            return null;
         }
-        //return User and true if password matches
-        return (existingUser, true);
+        
+        //return User if password matches
+        return existingUser;
     }
 
     //a method for getting all registered users from database
