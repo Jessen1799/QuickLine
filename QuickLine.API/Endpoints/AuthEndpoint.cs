@@ -69,8 +69,10 @@ public static class AuthEndpoint
         endpoints.MapGet("/users", async (IUserService userService ) =>
         {
             var users = await userService.GetAllUsersAsync();
+
+            var returnUserDtos = users.Select(user => new ReturnUserDTO(user.Email, user.Role));
             
-            return Results.Ok(users);
+            return Results.Ok(returnUserDtos);
 
         }).RequireAuthorization(AuthPolicy.AdminOnly); 
         
@@ -80,16 +82,13 @@ public static class AuthEndpoint
         endpoints.MapPost("/login", async (UserDTO userDto, IUserService userService, HttpContext httpContext) =>
         {
             //Check database if User exists and has valid login credentials
-            var loginResult = await userService.ValidateUserAsync(userDto.Email, userDto.Password);
+            var user = await userService.ValidateUserAsync(userDto.Email, userDto.Password);
             
             //Check if result has failed
-            if (!loginResult.Success || loginResult.User == null)
+            if (user== null)
             {
                 return Results.Unauthorized(); 
             }
-            
-            //Get user from result
-            var user = loginResult.User;
             
             //create claims with Users Role
             var claims = new List<Claim>
@@ -107,6 +106,7 @@ public static class AuthEndpoint
             //header to the response using httpcontext 
             await httpContext.SignInAsync(AuthSchemes.Cookie, principal);
             return Results.Ok("Login successful");
+            
         }).AllowAnonymous(); 
         
         

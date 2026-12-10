@@ -6,7 +6,7 @@ namespace QuickLine.Infrastructure.Test_Repo;
 public class InMemoryUserRepository : IUserRepository
 {
     private readonly List<User> _users = new();
-    public Task CreateUserAsync(User user)
+    public Task<bool> CreateUserAsync(User user)
     {
         _users.Add(user);
         
@@ -15,7 +15,15 @@ public class InMemoryUserRepository : IUserRepository
 
     public Task<User?> ReadUserByEmailAsync(string userEmail)
     {
-        var user = _users.FirstOrDefault(user => user.Email == userEmail);
+        if (string.IsNullOrEmpty(userEmail))
+        {
+            return Task.FromResult<User?>(null);
+        }
+
+        // normalize mail
+        var normMail = userEmail.ToLowerInvariant();
+        
+        var user = _users.FirstOrDefault(user => user.Email == normMail);
         
         return Task.FromResult(user);
     }

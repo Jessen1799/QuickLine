@@ -6,9 +6,12 @@ namespace QuickLine.Domain.Models;
 public class User
 {
     private static readonly string EmailRegex = @"^[^\s@]+@[^\s@]+\.[^\s@]+$";
+    
+    public Guid Id { get; private set; }
     public string Email { get; private set; }
     public string Password { get; private set; }
     public string Role { get; private set; }
+    
     
     //Make user private so that they call factory
     private User(string email, string password, string role)
@@ -16,8 +19,12 @@ public class User
         //Check if email is null, whitespace or invalid
         if (string.IsNullOrWhiteSpace(email) || !IsValidEmail(email))
             throw new ArgumentException($"Invalid email address: {email}");
+        
+        if (string.IsNullOrWhiteSpace(password))
+            throw new ArgumentException("Invalid password format");
 
-        Email = email;
+        Id = Guid.NewGuid();
+        Email = email.ToLowerInvariant();
         Password = password;
         Role = role;
     }
