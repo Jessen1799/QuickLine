@@ -55,6 +55,7 @@ public partial class App : Application
         servies.AddSingleton<IConnectionService, ConnectionService>();
         servies.AddSingleton<HttpClient>();
         servies.AddSingleton<IReservationInfoService, ReservationInfoService>();
+        servies.AddSingleton<IQueueInfoService, QueueInfoService>();
         servies.AddSingleton<AdminViewModel>();
         servies.AddSingleton<MainViewModel>();
         

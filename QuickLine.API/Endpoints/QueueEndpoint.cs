@@ -48,7 +48,7 @@ public static class QueueEndpoint
             //Need to respond with current number in queue being dealt with
             try
             {
-                var currentNumber = queueService.GetCurrentQueueNumber();
+                var currentNumber = queueService.GetCurrentQueueNumberAdmin();
                 return Results.Ok(currentNumber);
             }
             catch (Exception exceptionFromQueueService)
