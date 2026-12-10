@@ -1,15 +1,16 @@
 ﻿using QuickLine.Application.Interfaces;
+using QuickLine.Domain.Models;
 
 namespace QuickLine.Infrastructure.Test_Repo;
 
 public class InMemoryQueueRepository : IQueueRepository
 {
     //MockDB
-    private List<int> mockDB = new();
-    public Task<bool> CreateQueuelistAsync(int totalQueueNumber)
+    private List<Queue> mockDB = new();
+    public Task<bool> CreateQueuelistAsync(Queue queue)
     {
         //Add the int to db
-        mockDB.Add(totalQueueNumber);
+        mockDB.Add(queue);
         //Method returns a boolean
         //Return boolean true.
         
