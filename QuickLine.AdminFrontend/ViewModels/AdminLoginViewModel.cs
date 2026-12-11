@@ -27,15 +27,15 @@ public partial class AdminLoginViewModel : ViewModelBase
     {
         var success = false;
         
-        if (!string.IsNullOrEmpty(_user.Email) && !string.IsNullOrEmpty(_user.Password))
+        if (!string.IsNullOrEmpty(User.Email) && !string.IsNullOrEmpty(User.Password))
         {
-            success = await _authService.LoginAsync(_user.Email, _user.Password);
+            success = await _authService.LoginAsync(User.Email, User.Password);
         }
 
         if (success)
         {
             //Passes user to navigationService so data can be displayed in next vi
-            _navigationService.NavigateTo<AdminViewModel>(_user);
+            _navigationService.NavigateTo<AdminViewModel>(User);
         }
     }
     
