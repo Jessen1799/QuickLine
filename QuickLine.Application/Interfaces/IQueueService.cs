@@ -6,6 +6,5 @@ public interface IQueueService
     //Draw number
     public int GetNewQueueNumber();
     public int GetCurrentQueueNumberAdmin();
-
     public int GetCurrentQueueNumberUser();
 }

@@ -42,13 +42,32 @@ public static class QueueEndpoint
             return Results.Ok(result);
         });
         
-        //Gets current number in queue - used by dumb screen and admin
-        endpoints.MapGet("/currentnumber", async (IQueueService queueService) =>
+        //Gets current number getting serviced in queue - used by admin
+        endpoints.MapGet("/currentnumber/admin", async (IQueueService queueService) =>
         {
             //Need to respond with current number in queue being dealt with
             try
             {
                 var currentNumber = queueService.GetCurrentQueueNumberAdmin();
+                return Results.Ok(currentNumber);
+            }
+            catch (Exception exceptionFromQueueService)
+            {
+                Console.WriteLine(exceptionFromQueueService.Message);
+                return Results.BadRequest("Error occured while trying to get current queue number. No more queue numbers available.");
+            }
+            //var currentNumber = await queueService.GetCurrentQueueNumberAsync();
+            
+            //return Results.Ok(currentNumber);
+        });
+        
+        //Gets current number getting serviced in queue - used by user and display screen
+        endpoints.MapGet("/currentnumber/user", async (IQueueService queueService) =>
+        {
+            //Need to respond with current number in queue being dealt with
+            try
+            {
+                var currentNumber = queueService.GetCurrentQueueNumberUser();
                 return Results.Ok(currentNumber);
             }
             catch (Exception exceptionFromQueueService)
