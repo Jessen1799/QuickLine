@@ -117,4 +117,19 @@ public class QueueService : IQueueService
 
         return result;
     }
+    public int GetCurrentQueueNumberUser()
+    {
+        //First time its called it need to be index 0
+        //Which will be 1
+        //Then remove the number looked at which is also 1
+        //Next time method is invoked it looks at index 0 again
+        //It is now the number 2 at index 0??
+        if (_currentIndex >= _inMemoryQueueList.Count)
+        { 
+            throw new Exception("Index out of range in list _inMemoryQueueList");
+        }
+        var result = _inMemoryQueueList[_currentIndex];
+        
+        return result;
+    }
 }

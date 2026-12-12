@@ -4,6 +4,7 @@ using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints.DTO;
 using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Constants;
+using QuickLine.Domain.Models;
 
 namespace QuickLine.API.Endpoints;
  

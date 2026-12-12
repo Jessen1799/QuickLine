@@ -1,4 +1,5 @@
 using System;
+using System.Net;
 using System.Net.Http;
 using QuickLine.AdminFrontend.Interfaces;
 using QuickLine.AdminFrontend.Services;
@@ -7,12 +8,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using QuickLine.AdminFrontend.ViewModels;
 using QuickLine.AdminFrontend.Views;
-using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
-using QuickLine.AdminFrontend.Interfaces;
-using QuickLine.AdminFrontend.Services;
-using QuickLine.AdminFrontend.ViewModels;
-using QuickLine.AdminFrontend.Views;
 
 namespace QuickLine.AdminFrontend;
 
@@ -50,11 +46,25 @@ public partial class App : Application
     private static IServiceProvider ConfigureServices()
     {
         var servies = new ServiceCollection();
+        
+        //Container containing all cookies used
+        var cookieContainer = new CookieContainer();
+        
+        //Configures the Http Client and the container's usage of cookies
+        servies.AddSingleton<HttpClient>(sp =>
+        {
+            var handler = new HttpClientHandler()
+            {
+                CookieContainer = cookieContainer,
+                UseCookies = true,
+            };
+            return new HttpClient(handler);
+        });
 
         servies.AddSingleton<INavigationService, NavigationService>();
         servies.AddSingleton<IConnectionService, ConnectionService>();
-        servies.AddSingleton<HttpClient>();
         servies.AddSingleton<IReservationInfoService, ReservationInfoService>();
+        servies.AddSingleton<IQueueInfoService, QueueInfoService>();
         servies.AddSingleton<AdminViewModel>();
         servies.AddSingleton<MainViewModel>();
         

@@ -1,4 +1,5 @@
-﻿using QuickLine.Application.Interfaces;
+﻿using QuickLine.API.AuthSettings;
+using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Models;
 using static System.DateTime;
 
@@ -24,7 +25,7 @@ public static class ReservationEndpoint
             //Validates if post was successful
             if (!result)
             {
-                return Results.BadRequest("Failed to upload reservations");
+                return Results.BadRequest("Failed to upload reservations"); 
             }
 
             return Results.Ok("Reservations uploaded successfully");
