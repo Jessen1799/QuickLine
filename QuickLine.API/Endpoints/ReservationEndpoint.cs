@@ -1,4 +1,5 @@
-﻿using QuickLine.Application.Interfaces;
+﻿using QuickLine.API.AuthSettings;
+using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Models;
 using static System.DateTime;
 
