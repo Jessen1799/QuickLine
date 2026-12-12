@@ -10,7 +10,7 @@ namespace QuickLine.AdminFrontend.Services;
 public class AuthService : IAuthService
 {
     private IConnectionService _connectionService;
-    
+
     public AuthService(IConnectionService connectionService)
     {
         _connectionService = connectionService;
@@ -20,15 +20,14 @@ public class AuthService : IAuthService
     public async Task<bool> LoginAsync(string email, string password)
     {
         var payload = new LoginDTO(email, password);
-        
+
         //Gets the shared http client
         var client = _connectionService.GetClient();
-        
+
         //Sends credentials to login endpoint as cookie
-        using var response = await client.PostAsJsonAsync("/login", payload);
-        
-        //Calls dispose on the variable after usage
-        client.Dispose();
+        var response = await client.PostAsJsonAsync("/login", payload);
+
+        Console.WriteLine(response.IsSuccessStatusCode);
         
         //Used as a navigation check
         if (!response.IsSuccessStatusCode)

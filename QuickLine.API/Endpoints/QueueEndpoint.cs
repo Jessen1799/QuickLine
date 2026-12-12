@@ -1,4 +1,5 @@
-﻿using QuickLine.Application.Interfaces;
+﻿using QuickLine.API.AuthSettings;
+using QuickLine.Application.Interfaces;
 
 namespace QuickLine.API.Endpoints;
 
@@ -31,43 +32,40 @@ public static class QueueEndpoint
         });
 
         //Generates a new number - used by user
-        endpoints.MapGet("/drawnumber", async (IQueueService queueService) =>
+        endpoints.MapGet("/drawnumber/user", async (IQueueService queueService) =>
         {
             //Client wants to draw a number in queue.
             //queueService class handles logic
             //Returns a number
             //Responds to client with an int which is the unique number in queue.
-            var result = queueService.GetNewQueueNumber();
+            var result = queueService.DrawQueueNumber();
             
             return Results.Ok(result);
         });
         
         //Gets current number getting serviced in queue - used by admin
-        endpoints.MapGet("/currentnumber/admin", async (IQueueService queueService) =>
+        endpoints.MapGet("/changeServedNumber/admin", async (IQueueService queueService) =>
         {
+            Console.WriteLine("/changeServedNumber/admin");
             //Need to respond with current number in queue being dealt with
-            try
-            {
-                var currentNumber = queueService.GetCurrentQueueNumberAdmin();
-                return Results.Ok(currentNumber);
-            }
-            catch (Exception exceptionFromQueueService)
-            {
-                Console.WriteLine(exceptionFromQueueService.Message);
-                return Results.BadRequest("Error occured while trying to get current queue number. No more queue numbers available.");
-            }
+            
+            queueService.ChangeNumberToBeServed();
+            return Results.Ok();
+            
             //var currentNumber = await queueService.GetCurrentQueueNumberAsync();
             
             //return Results.Ok(currentNumber);
         });
         
         //Gets current number getting serviced in queue - used by user and display screen
-        endpoints.MapGet("/currentnumber/user", async (IQueueService queueService) =>
+        endpoints.MapGet("/currentServedNumber", async (IQueueService queueService) =>
         {
+            Console.WriteLine("/currentServedNumber");
+            
             //Need to respond with current number in queue being dealt with
             try
             {
-                var currentNumber = queueService.GetCurrentQueueNumberUser();
+                var currentNumber = queueService.GetCurrentlyServedQueueNumber();
                 return Results.Ok(currentNumber);
             }
             catch (Exception exceptionFromQueueService)

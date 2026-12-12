@@ -86,7 +86,7 @@ public static class AuthEndpoint
             var user = await userService.ValidateUserAsync(userDto.Email, userDto.Password);
             
             //Check if result has failed
-            if (user== null)
+            if (user == null)
             {
                 return Results.Unauthorized(); 
             }

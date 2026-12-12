@@ -18,15 +18,18 @@ public class QueueInfoService : IQueueInfoService
     }
 
     //Fetches queue number
-    public async Task<string> FetchQueue()
+    public async Task<string> FetchServedQueueNumberAsync()
     {
         //Fetches the HTTPClient exposed in ConnectionService
         var client = _connectionService.GetClient();
         int queueNumber = 0;
         
+        await client.GetAsync("/changeServedNumber/admin");
+        
         //Fetches response from API 
-        var response = await client.GetAsync("/currentnumber");
-
+        var response = await client.GetAsync("/currentServedNumber");
+        
+        
         //Status code used to display queue number in AdminViewModel or return empty queue upon error
         if (response.IsSuccessStatusCode)
         {

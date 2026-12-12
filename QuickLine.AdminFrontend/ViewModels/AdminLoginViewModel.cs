@@ -23,7 +23,7 @@ public partial class AdminLoginViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Login()
+    private async Task LoginAsync()
     {
         var success = false;
         

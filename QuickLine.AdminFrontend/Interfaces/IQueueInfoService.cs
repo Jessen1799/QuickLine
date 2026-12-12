@@ -5,5 +5,5 @@ namespace QuickLine.AdminFrontend.Interfaces;
 
 public interface IQueueInfoService
 {
-    public Task<string> FetchQueue();
+    public Task<string> FetchServedQueueNumberAsync();
 }

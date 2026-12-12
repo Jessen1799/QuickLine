@@ -8,9 +8,9 @@ public class QueueService : IQueueService
     //QueueList handles the current queue that is changing constantly during opening hours.
     private List<int> _inMemoryQueueList = new List<int>();
     //Index used to navigate in in-memory list
-    private int _currentIndex = 0;
+    private int _currentServedIndex = 0;
     //Queue  number that is given to user
-    private int _currentNumber = 0;
+    private int _currentQueueNumber = 0;
     
     private IQueueRepository repository;
 
@@ -45,24 +45,82 @@ public class QueueService : IQueueService
 
         return result;
     }
+
+    //draw number user --> increase _currentNumber og at to list _inMemoryQueueList --DrawNumber()           User Setter
+    public int DrawQueueNumberk()
+    {
+        //Increase customerQNumber by 1
+        _currentQueueNumber++; 
+        //Add the number to the list each time its invoked.
+        _inMemoryQueueList.Add(_currentQueueNumber);
+
+        return _currentQueueNumber;
+    }
+
+    //Gets current service number -->  _currentIndex og _inMemoryQueueList                                       Getter
+    public int GetCurrentlyServedQueueNumberæ()
+    {
+        Console.WriteLine("calling GetCurrentlyServedQueueNumber");
+        
+        if (_inMemoryQueueList.Count == 0)
+        {
+            throw new Exception("Queue is empty");
+        }
+
+        if (_currentServedIndex >= _inMemoryQueueList.Count)
+        {
+            throw new Exception("Index out of range in list _inMemoryQueueList");
+        }
+        
+        //currentIndex --> customer being served,
+        var currentCustomerServiceNumber = _inMemoryQueueList[_currentServedIndex];
+        
+        
+        Console.WriteLine(currentCustomerServiceNumber);
+        
+        return currentCustomerServiceNumber;
+    }
     
+    //Sets new service number --> increase _currentIndex                                                    admin Setter       
+    
+    public void NextNumberToBeServeds()
+    {
+        if (_currentServedIndex < _inMemoryQueueList.Count)
+        {
+            _currentServedIndex++;
+        }
+        else
+        {
+            throw new Exception("Index out of range in list _inMemoryQueueList");
+        }
+        
+        
+        Console.WriteLine("calling NextNumberToBeServed");
+        Console.WriteLine(_currentServedIndex);
+    }
+    
+    // admin --> GetCurrentQueueNumberUser() --> GetCurrentQueueNumberAdmin()
+    // user --> GetNewQueueNumber()
+    // user --> GetCurrentQueueNumberAdmin()
+
     /// <summary>
     /// Method generates a new number and adds the number to in-memory list
     /// to represent the clients position in queue and returns the number to client.
     /// </summary>
     /// <returns></returns>
     /// <exception cref="NotImplementedException"></exception>
-    public int GetNewQueueNumber()
+    
+    public int DrawQueueNumber()
     {
         //Generate a new number
         //currentNumber = 0;
         //Count number up each time
         //stars on 1 after count
-        _currentNumber++;
+        _currentQueueNumber++;
         //Add the number to the list each time its invoked.
-        _inMemoryQueueList.Add(_currentNumber);
+        _inMemoryQueueList.Add(_currentQueueNumber);
 
-        return _currentNumber;
+        return _currentQueueNumber;
     }
 
     /// <summary>
@@ -70,7 +128,7 @@ public class QueueService : IQueueService
     /// Counters up variable '_currentIndex'
     /// </summary>
     /// <returns>Element of type int ( Current number in queue )</returns>
-    public int GetCurrentQueueNumberAdmin()
+    public void ChangeNumberToBeServed()
     {
         //admin
 
@@ -80,28 +138,20 @@ public class QueueService : IQueueService
         //Next time method is invoked it looks at index 0 again
         //It is now the number 2 at index 0??
 
-        if (_currentIndex >= _inMemoryQueueList.Count)
+        if (_currentServedIndex >= _inMemoryQueueList.Count)
         {
             throw new Exception("Index out of range in list _inMemoryQueueList");
         }
-        var result = _inMemoryQueueList[_currentIndex];
 
-        _currentIndex++;
-
-        Console.WriteLine(result);
-        return result;
-
-        /*
-        var currentQueueNumber = _inMemoryQueueList.Last();
-        return currentQueueNumber;
-        */
+        _currentServedIndex++;
+        
     }
     /// <summary>
     /// method to be wrtoe
     /// </summary>
     /// <returns></returns>
     /// <exception cref="Exception"></exception>
-    public int GetCurrentQueueNumberUser()
+    public int GetCurrentlyServedQueueNumber()
     {
         //First time its called it need to be index 0
         //Which will be 1
@@ -109,27 +159,13 @@ public class QueueService : IQueueService
         //Next time method is invoked it looks at index 0 again
         //It is now the number 2 at index 0??
 
-        if (_currentIndex >= _inMemoryQueueList.Count)
+        if (_currentServedIndex >= _inMemoryQueueList.Count)
         {
             throw new Exception("Index out of range in list _inMemoryQueueList");
         }
-        var result = _inMemoryQueueList[_currentIndex];
+        var result = _inMemoryQueueList[_currentServedIndex];
 
         return result;
-    }
-    public int GetCurrentQueueNumberUser()
-    {
-        //First time its called it need to be index 0
-        //Which will be 1
-        //Then remove the number looked at which is also 1
-        //Next time method is invoked it looks at index 0 again
-        //It is now the number 2 at index 0??
-        if (_currentIndex >= _inMemoryQueueList.Count)
-        { 
-            throw new Exception("Index out of range in list _inMemoryQueueList");
-        }
-        var result = _inMemoryQueueList[_currentIndex];
-        
-        return result;
-    }
+    } 
+    
 }

@@ -75,7 +75,7 @@ public class QueueServiceTesting
         var expectedResult = 1;
         
         //Act
-        actualResult = _service.GetNewQueueNumber();
+        actualResult = _service.DrawQueueNumber();
 
         //Assert
         Assert.That(actualResult, Is.EqualTo(expectedResult));
@@ -97,9 +97,9 @@ public class QueueServiceTesting
         var expectedResultThree = 3;
         
         //Act
-        var actualResultOne = _service.GetNewQueueNumber();
-        var actualResultTwo = _service.GetNewQueueNumber();
-        var actualResultThree = _service.GetNewQueueNumber();
+        var actualResultOne = _service.DrawQueueNumber();
+        var actualResultTwo = _service.DrawQueueNumber();
+        var actualResultThree = _service.DrawQueueNumber();
         
         //Assert
         Assert.That(actualResultOne, Is.EqualTo(expectedResultOne));
@@ -124,8 +124,8 @@ public class QueueServiceTesting
         var expectedResult = 1;
         
         //Act
-        var newQueueNumber = _service.GetNewQueueNumber();
-        var listCurrentQueueNumber = _service.GetCurrentQueueNumberAdmin();
+        var newQueueNumber = _service.DrawQueueNumber();
+        var listCurrentQueueNumber = _service.GetCurrentlyServedQueueNumber();
 
 
         //Assert
@@ -149,7 +149,7 @@ public class QueueServiceTesting
         //Act & Assert
         Assert.Throws<Exception>(() =>
         {
-            _service.GetCurrentQueueNumberAdmin();
+            _service.GetCurrentlyServedQueueNumber();
         });
         
         return Task.CompletedTask;

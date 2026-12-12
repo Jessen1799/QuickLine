@@ -45,12 +45,12 @@ public partial class AdminViewModel : ViewModelBase
         _navigationService.Signout<AdminLoginViewModel>();
     }
 
-    //Fetches next number in the queue from the backend
+    //Fetches next number in the queue from the backend   <--
     [RelayCommand]
     private async void NextNumber()
     {
         //String fetch from backend
-        string queue = await _queueInfoService.FetchQueue();
+        string queue = await _queueInfoService.FetchServedQueueNumberAsync();
         
         CurrentQueueNumber = queue;
     }

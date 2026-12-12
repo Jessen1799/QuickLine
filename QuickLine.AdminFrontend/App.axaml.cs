@@ -45,13 +45,13 @@ public partial class App : Application
 
     private static IServiceProvider ConfigureServices()
     {
-        var servies = new ServiceCollection();
+        var services = new ServiceCollection();
         
         //Container containing all cookies used
         var cookieContainer = new CookieContainer();
         
         //Configures the Http Client and the container's usage of cookies
-        servies.AddSingleton<HttpClient>(sp =>
+        services.AddSingleton<HttpClient>(sp =>
         {
             var handler = new HttpClientHandler()
             {
@@ -61,15 +61,16 @@ public partial class App : Application
             return new HttpClient(handler);
         });
 
-        servies.AddSingleton<INavigationService, NavigationService>();
-        servies.AddSingleton<IConnectionService, ConnectionService>();
-        servies.AddSingleton<IReservationInfoService, ReservationInfoService>();
-        servies.AddSingleton<IQueueInfoService, QueueInfoService>();
-        servies.AddSingleton<AdminViewModel>();
-        servies.AddSingleton<MainViewModel>();
+        services.AddSingleton<INavigationService, NavigationService>();
+        services.AddSingleton<IConnectionService, ConnectionService>();
+        services.AddSingleton<IReservationInfoService, ReservationInfoService>();
+        services.AddSingleton<IQueueInfoService, QueueInfoService>();
+        services.AddSingleton<IAuthService, AuthService>();
+        services.AddSingleton<AdminViewModel>();
+        services.AddSingleton<MainViewModel>();
         
-        servies.AddTransient<AdminLoginViewModel>();
+        services.AddTransient<AdminLoginViewModel>();
 
-        return servies.BuildServiceProvider();
+        return services.BuildServiceProvider();
     }
 }
