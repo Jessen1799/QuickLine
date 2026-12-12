@@ -7,8 +7,14 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+
 COPY ["QuickLine.API/QuickLine.API.csproj", "QuickLine.API/"]
+COPY ["QuickLine.Application/QuickLine.Application.csproj", "QuickLine.Application/"]
+COPY ["QuickLine.Domain/QuickLine.Domain.csproj", "QuickLine.Domain/"]
+COPY ["QuickLine.Infrastructure/QuickLine.Infrastructure.csproj", "QuickLine.Infrastructure/"]
+
 RUN dotnet restore "QuickLine.API/QuickLine.API.csproj"
+
 COPY . .
 WORKDIR "/src/QuickLine.API"
 RUN dotnet build "./QuickLine.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
