@@ -1,7 +1,73 @@
 ﻿services:
+  
+  #Quickline container setup
   quickline.api:
     image: quickline.api
+    
     build:
       context: .
       dockerfile: QuickLine.API/Dockerfile
+      
+    # Port forwarding from external port 5082 to internal container port 8080
+    ports:
+      - "5082:8080"
+    
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      
+      #Change appsettings to use container and correct database
+      MongoSettings__ConnectionString: mongodb://mongo:27017
+      MongoSettings__DatabaseName: MongoQuickLine
+      
+    # Only start API up when mongo is ready  
+    depends_on:
+      mongodb:
+        condition: service_healthy
+        
+    # Rebuild image when code is changed in one of the targeted projects
+    develop:
+      watch:
+        - action: rebuild
+          path: ./QuickLine.API
 
+        - action: rebuild
+          path: ./QuickLine.Application
+
+        - action: rebuild
+          path: ./QuickLine.Domain
+
+        - action: rebuild
+          path: ./QuickLine.Infrastructure
+        
+        
+  #MongoDB container setup
+  mongodb:
+    image: mongo:latest
+    
+    ports:
+      - "27017:27017"
+    
+    #adds persistent data storage via docker volume
+    volumes:
+      - quickline-mongo-data:/data/db
+    
+    #Ensure mongo is available and ready
+    #https://oneuptime.com/blog/post/2026-03-31-mongodb-docker-health-checks/view 
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "db.adminCommand('ping').ok"
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+#defining docker volume storage
+volumes:
+  quickline-mongo-data:
