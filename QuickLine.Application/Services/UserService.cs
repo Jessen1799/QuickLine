@@ -24,13 +24,12 @@ public class UserService : IUserService
         var existingUser = await _userRepository.ReadUserByEmailAsync(email);
         
         //Validate result
-        //if user exist, return false
         if (existingUser != null)
         {
             return false;
         }
 
-        //Create User object with user rol
+        //Create User object with user role using factory
         User newUser;
         switch (role)
         {

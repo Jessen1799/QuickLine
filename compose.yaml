@@ -8,16 +8,15 @@
       context: .
       dockerfile: QuickLine.API/Dockerfile
       
-    # Port forwarding from external port 5082 to internal container port 8080
+    #Port forwarding from external port 5082 to internal container port 8080
     ports:
       - "5082:8080"
     
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ASPNETCORE_HTTP_PORTS: 8080
-      
+
       #Change appsettings to use container and correct database
-      MongoSettings__ConnectionString: mongodb://mongo:27017
+      MongoSettings__ConnectionString: mongodb://mongodb:27017
       MongoSettings__DatabaseName: MongoQuickLine
       
     # Only start API up when mongo is ready  
@@ -43,8 +42,9 @@
         
   #MongoDB container setup
   mongodb:
-    image: mongo:latest
+    image: mongo:7
     
+    # Port forwarding from external port 27017 to internal mongo container port 27017
     ports:
       - "27017:27017"
     

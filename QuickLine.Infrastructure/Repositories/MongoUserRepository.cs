@@ -19,15 +19,20 @@ public class MongoUserRepository : IUserRepository
     
     private void ConfigureIndexes()
     {
+        
+        //Index Emails in Ascending order, Make Email look up faster
         var indexKeys = Builders<User>.IndexKeys.Ascending(user => user.Email);
-
+        
+        //Make Email unique, no duplicates allowed 
         var indexOptions = new CreateIndexOptions
         {
             Unique = true
         };
-
+        
+        //Combine indexKey and option to one model
         var indexModel = new CreateIndexModel<User>(indexKeys, indexOptions);
 
+        //Create the index in the Mongo User collection
         _users.Indexes.CreateOne(indexModel);
     }
     
@@ -39,6 +44,8 @@ public class MongoUserRepository : IUserRepository
             //insert user into database 
             await _users.InsertOneAsync(user);
             return true;
+            
+            //Throws MongoWriteException if Email is duplicated
         }
         catch (MongoWriteException e)
         {
@@ -49,6 +56,7 @@ public class MongoUserRepository : IUserRepository
 
     public async Task<User?> ReadUserByEmailAsync(string userEmail)
     {
+        //Check for null or whitespace
         if (string.IsNullOrWhiteSpace(userEmail))
         {
             return null;
