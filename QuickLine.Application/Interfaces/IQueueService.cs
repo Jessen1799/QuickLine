@@ -5,6 +5,7 @@ public interface IQueueService
     public Task<bool> RegisterQueuelistAsync(int totalQueueNumber);
     //Draw number
     public int GetNewQueueNumber();
-    public int GetCurrentQueueNumber();
-    
+    public int GetCurrentQueueNumberUser();
+    public int GetCurrentQueueNumberAdmin();
+
 }

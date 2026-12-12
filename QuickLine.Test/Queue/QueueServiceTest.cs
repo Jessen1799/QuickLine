@@ -125,7 +125,7 @@ public class QueueServiceTesting
         
         //Act
         var newQueueNumber = _service.GetNewQueueNumber();
-        var listCurrentQueueNumber = _service.GetCurrentQueueNumber();
+        var listCurrentQueueNumber = _service.GetCurrentQueueNumberUser();
 
 
         //Assert
@@ -149,7 +149,7 @@ public class QueueServiceTesting
         //Act & Assert
         Assert.Throws<Exception>(() =>
         {
-            _service.GetCurrentQueueNumber();
+            _service.GetCurrentQueueNumberUser();
         });
         
         return Task.CompletedTask;
