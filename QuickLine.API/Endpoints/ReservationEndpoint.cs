@@ -25,7 +25,7 @@ public static class ReservationEndpoint
             //Validates if post was successful
             if (!result)
             {
-                return Results.BadRequest("Failed to upload reservations");
+                return Results.BadRequest("Failed to upload reservations"); 
             }
 
             return Results.Ok("Reservations uploaded successfully");
