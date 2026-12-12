@@ -125,7 +125,7 @@ public class QueueService : IQueueService
         //Next time method is invoked it looks at index 0 again
         //It is now the number 2 at index 0??
         if (_currentIndex >= _inMemoryQueueList.Count)
-        {
+        { 
             throw new Exception("Index out of range in list _inMemoryQueueList");
         }
         var result = _inMemoryQueueList[_currentIndex];
