@@ -110,6 +110,8 @@ public class QueueService : IQueueService
     /// <returns></returns>
     /// <exception cref="NotImplementedException"></exception>
     
+    
+    /*
     public int DrawQueueNumber()
     {
         //Generate a new number
@@ -122,7 +124,10 @@ public class QueueService : IQueueService
 
         return _currentQueueNumber;
     }
+    */
 
+    
+    /*
     /// <summary>
     /// Method gets number(element) in list based of what current index is.
     /// Counters up variable '_currentIndex'
@@ -142,6 +147,7 @@ public class QueueService : IQueueService
         {
             throw new Exception("Index out of range in list _inMemoryQueueList");
         }
+        var result = _inMemoryQueueList[_currentServedIndex];
 
         _currentServedIndex++;
         
@@ -167,5 +173,43 @@ public class QueueService : IQueueService
 
         return result;
     } 
+    */
+    
+    
+    public int DrawQueueNumber()
+    {
+        _currentQueueNumber++;
+        //Add the number to the list each time its invoked.
+        _inMemoryQueueList.Add(_currentQueueNumber);
+
+        return _currentQueueNumber;
+    }
+    
+    
+    public void ChangeNumberToBeServed()
+    {
+        //3 entries in list
+        //1,2,3 
+        //0,1,2  
+        
+        //Checks that the next index than inMemoryList.count
+        if (_currentServedIndex + 1 < _inMemoryQueueList.Count)
+        {
+            //2+1 < 3
+            _currentServedIndex++;
+        }
+    }
+
+    public int GetCurrentlyServedQueueNumber()
+    {
+        if (_currentServedIndex < 0 || _currentServedIndex >= _inMemoryQueueList.Count)
+        {
+            throw new Exception("Index out of range in list _inMemoryQueueList");
+        }
+
+        return _inMemoryQueueList[_currentServedIndex];
+    }
+    
+    
     
 }
