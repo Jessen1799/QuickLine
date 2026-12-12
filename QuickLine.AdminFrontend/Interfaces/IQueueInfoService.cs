@@ -1,8 +1,9 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace QuickLine.AdminFrontend.Interfaces;
 
 public interface IQueueInfoService
 {
-    public Task FetchQueue();
+    public Task<string> FetchQueue();
 }

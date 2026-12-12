@@ -70,8 +70,54 @@ public class QueueService : IQueueService
     /// Counters up variable '_currentIndex'
     /// </summary>
     /// <returns>Element of type int ( Current number in queue )</returns>
-    /// 
-    public int GetCurrentQueueNumber()
+    public int GetCurrentQueueNumberAdmin()
+    {
+        //admin
+
+        //First time its called it need to be index 0
+        //Which will be 1
+        //Then remove the number looked at which is also 1
+        //Next time method is invoked it looks at index 0 again
+        //It is now the number 2 at index 0??
+
+        if (_currentIndex >= _inMemoryQueueList.Count)
+        {
+            throw new Exception("Index out of range in list _inMemoryQueueList");
+        }
+        var result = _inMemoryQueueList[_currentIndex];
+
+        _currentIndex++;
+
+        Console.WriteLine(result);
+        return result;
+
+        /*
+        var currentQueueNumber = _inMemoryQueueList.Last();
+        return currentQueueNumber;
+        */
+    }
+    /// <summary>
+    /// method to be wrtoe
+    /// </summary>
+    /// <returns></returns>
+    /// <exception cref="Exception"></exception>
+    public int GetCurrentQueueNumberUser()
+    {
+        //First time its called it need to be index 0
+        //Which will be 1
+        //Then remove the number looked at which is also 1
+        //Next time method is invoked it looks at index 0 again
+        //It is now the number 2 at index 0??
+
+        if (_currentIndex >= _inMemoryQueueList.Count)
+        {
+            throw new Exception("Index out of range in list _inMemoryQueueList");
+        }
+        var result = _inMemoryQueueList[_currentIndex];
+
+        return result;
+    }
+    public int GetCurrentQueueNumberUser()
     {
         //First time its called it need to be index 0
         //Which will be 1
@@ -83,8 +129,6 @@ public class QueueService : IQueueService
             throw new Exception("Index out of range in list _inMemoryQueueList");
         }
         var result = _inMemoryQueueList[_currentIndex];
-        
-        _currentIndex++;
         
         return result;
     }

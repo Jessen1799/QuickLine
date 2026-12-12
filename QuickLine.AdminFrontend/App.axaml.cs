@@ -64,7 +64,7 @@ public partial class App : Application
         servies.AddSingleton<INavigationService, NavigationService>();
         servies.AddSingleton<IConnectionService, ConnectionService>();
         servies.AddSingleton<IReservationInfoService, ReservationInfoService>();
-        servies.AddSingleton<IAuthService, AuthService>();
+        servies.AddSingleton<IQueueInfoService, QueueInfoService>();
         servies.AddSingleton<AdminViewModel>();
         servies.AddSingleton<MainViewModel>();
         
