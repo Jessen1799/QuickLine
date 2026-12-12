@@ -30,7 +30,7 @@ public class UserService : IUserService
             return false;
         }
 
-        //Create User object with user rol
+        //Create User object with user role
         User newUser;
         switch (role)
         {

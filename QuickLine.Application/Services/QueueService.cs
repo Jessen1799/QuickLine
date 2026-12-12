@@ -188,14 +188,23 @@ public class QueueService : IQueueService
     
     public void ChangeNumberToBeServed()
     {
-        //3 entries in list
-        //1,2,3 
-        //0,1,2  
+        //_currentServedIndex = 0
         
-        //Checks that the next index than inMemoryList.count
+        //5 entries in list
+        //1,2,3,4,5 number i listen
+        //0,1,2,3,4 index for listen 
+        
+        //Checks that the next index is higher than inMemoryList.count
+        
+        //0 + 1 < 5 true
+        //1 + 1 < 5 true
+        //2 + 1 < 5 true
+        //3 + 1 < 5 true
+        //4 + 1 < 5 false
+        
         if (_currentServedIndex + 1 < _inMemoryQueueList.Count)
         {
-            //2+1 < 3
+            
             _currentServedIndex++;
         }
     }
@@ -209,7 +218,6 @@ public class QueueService : IQueueService
 
         return _inMemoryQueueList[_currentServedIndex];
     }
-    
     
     
 }
