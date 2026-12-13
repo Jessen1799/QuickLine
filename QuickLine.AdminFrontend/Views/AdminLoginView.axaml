@@ -41,7 +41,8 @@
             <TextBox 
                 PlaceholderText="Password" 
                 Margin="0,0,0,40"
-                Text="{Binding User.Password}"/>
+                Text="{Binding User.Password }"
+                PasswordChar="*"/>
             
             <!-- Login -->
             

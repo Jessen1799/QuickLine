@@ -4,6 +4,7 @@
     <option name="projectPerEditor">
       <map>
         <entry key="QuickLine.AdminFrontend/App.axaml" value="QuickLine.AdminFrontend/QuickLine.AdminFrontend.csproj" />
+        <entry key="QuickLine.AdminFrontend/Views/AdminLoginView.axaml" value="QuickLine.AdminFrontend/QuickLine.AdminFrontend.csproj" />
         <entry key="QuickLine.AdminFrontend/Views/AdminView.axaml" value="QuickLine.AdminFrontend/QuickLine.AdminFrontend.csproj" />
         <entry key="QuickLine.DisplayScreen/App.axaml" value="QuickLine.DisplayScreen/QuickLine.DisplayScreen.csproj" />
         <entry key="QuickLine.DisplayScreen/MainWindow.axaml" value="QuickLine.DisplayScreen/QuickLine.DisplayScreen.csproj" />
