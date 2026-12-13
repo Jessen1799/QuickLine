@@ -2,9 +2,9 @@
 
 namespace QuickLine.AdminFrontend.ViewModels;
 
-/**
- * Shell view
- */
+/// <summary>
+/// Shell view
+/// </summary>
 public partial class MainViewModel : ViewModelBase
 {
     //Defines the currentPage

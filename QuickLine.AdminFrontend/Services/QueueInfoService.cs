@@ -25,7 +25,7 @@ public class QueueInfoService : IQueueInfoService
         int queueNumber = 0;
         
         //Fetches response from API 
-        var response = await client.GetAsync("/currentnumber");
+        var response = await client.GetAsync("/admin/currentnumber");
 
         //Status code used to display queue number in AdminViewModel or return empty queue upon error
         if (response.IsSuccessStatusCode)
