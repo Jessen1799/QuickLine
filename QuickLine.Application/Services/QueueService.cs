@@ -11,6 +11,8 @@ public class QueueService : IQueueService
     private int _currentIndex = 0;
     //Queue  number that is given to user
     private int _currentNumber = 0;
+    //Number that is getting serviced
+    private int _numberBeingServiced = 0;
     
     private IQueueRepository repository;
 
@@ -23,8 +25,6 @@ public class QueueService : IQueueService
     /// Method validates the input from client to secure its a valid number.
     /// Invokes repository to handle the communication with database and returns a boolean for API.
     /// </summary>
-    /// <param name="totalQueueNumber"></param>
-    /// <returns></returns>
     public async Task<bool> RegisterQueuelistAsync(int totalQueueNumber)
     {
         //Validate input from client
@@ -50,8 +50,6 @@ public class QueueService : IQueueService
     /// Method generates a new number and adds the number to in-memory list
     /// to represent the clients position in queue and returns the number to client.
     /// </summary>
-    /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
     public int GetNewQueueNumber()
     {
         //Generate a new number
@@ -84,25 +82,25 @@ public class QueueService : IQueueService
         {
             throw new Exception("Index out of range in list _inMemoryQueueList");
         }
-        var result = _inMemoryQueueList[_currentIndex];
-
+        _numberBeingServiced = _inMemoryQueueList[_currentIndex];
         _currentIndex++;
-
-        Console.WriteLine(result);
-        return result;
+        
+        return _numberBeingServiced;
 
         /*
         var currentQueueNumber = _inMemoryQueueList.Last();
         return currentQueueNumber;
         */
     }
+    
+    
     /// <summary>
-    /// method to be wrtoe
+    /// Method simply returns the number being serviced in queue.
+    /// 'State' in variable is defined by invoke of admin method
     /// </summary>
-    /// <returns></returns>
-    /// <exception cref="Exception"></exception>
     public int GetCurrentQueueNumberUser()
     {
+        /*
         //First time its called it need to be index 0
         //Which will be 1
         //Then remove the number looked at which is also 1
@@ -115,7 +113,8 @@ public class QueueService : IQueueService
         }
         var result = _inMemoryQueueList[_currentIndex];
 
-        return result;
+        return result;*/
+        return _numberBeingServiced;
     }
     
 }
