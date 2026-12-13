@@ -12,7 +12,7 @@ public static class ReservationEndpoint
     public static IEndpointRouteBuilder MapReservation(this IEndpointRouteBuilder endpoints)
     {
         //Post reservation to the database - used by user
-        endpoints.MapPost("/post/reservation", async (IReservationService reservationService) =>
+        endpoints.MapPost("/reservation", async (IReservationService reservationService) =>
         {
             Reservation reservation = new Reservation();
 
@@ -33,7 +33,7 @@ public static class ReservationEndpoint
         });
         
         //Get today's reservations from the database - used by admin
-        endpoints.MapGet("/get/reservation", async (IReservationService reservationService) =>
+        endpoints.MapGet("/reservation", async (IReservationService reservationService) =>
         {
             //Fetches reservations from the database
             var result = await reservationService.GetTodaysReservationAsync();

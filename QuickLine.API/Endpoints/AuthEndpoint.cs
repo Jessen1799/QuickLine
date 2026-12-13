@@ -17,7 +17,7 @@ public static class AuthEndpoint
     public static IEndpointRouteBuilder MapAuthentication(this IEndpointRouteBuilder endpoints)
     {
         //Post for registering a User to the system
-        endpoints.MapPost("/register/user", async (UserDTO userDto, IUserService userService) =>
+        endpoints.MapPost("/user", async (UserDTO userDto, IUserService userService) =>
         {
             try
             {
@@ -42,7 +42,7 @@ public static class AuthEndpoint
         
         
         //Post for registering an Admin to the system
-        endpoints.MapPost("/register/admin", async (UserDTO userDto, IUserService userService) =>
+        endpoints.MapPost("/admin", async (UserDTO userDto, IUserService userService) =>
         {
             try
             {
@@ -110,6 +110,7 @@ public static class AuthEndpoint
             
         }).AllowAnonymous(); 
         
+        //Verification of admin
         endpoints.MapGet("/verify/admin", () => Results.Ok()).RequireAuthorization(AuthPolicy.AdminOnly);
         
         //Post for logout
@@ -120,8 +121,6 @@ public static class AuthEndpoint
             
             return Results.Ok("Logout successful");
         }).RequireAuthorization();
-        
-        
         
         
         return endpoints;
