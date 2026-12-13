@@ -66,9 +66,6 @@
         <!-- Queue display -->
         
         <TextBlock Grid.Row="2"
-                   Text="Queue empty"
-                   IsVisible="True" />
-        <TextBlock Grid.Row="2"
                    Text="Current Number:"
                    FontSize="30"
                    FontWeight="Bold"
@@ -88,18 +85,6 @@
                 Command="{Binding NextNumberCommand}"
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"/>
-        <Button Grid.Row="5"
-                HorizontalAlignment="Right"
-                IsVisible="{Binding QueueStopped}"
-                Command="{Binding StartQueueCommand}"
-                Content="Start queue">
-        </Button>
-        <Button Grid.Row="5"
-                HorizontalAlignment="Right"
-                IsVisible="{Binding QueueRunning}"
-                Command="{Binding StopQueueCommand}"
-                Content="Stop queue">
-        </Button>
         
         <!-- Center line divider -->
         
@@ -121,16 +106,6 @@
                    Margin="0,20,0,0"
                    HorizontalAlignment="Center">
         </TextBlock>
-        <Button Grid.Row="9"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Top"
-                Height="110"
-                Width="110"
-                Margin="0,0,0,40"
-                CornerRadius="55"
-                Content="Checkout"
-                HorizontalContentAlignment="Center"
-                VerticalContentAlignment="Center"/>
     </Grid>
 
 </UserControl>
