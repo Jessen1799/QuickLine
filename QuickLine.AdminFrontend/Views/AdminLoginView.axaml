@@ -62,8 +62,7 @@
                     <HyperlinkButton 
                         Content="Create!"
                         Padding="0"
-                        Margin="5,0,0,-4"
-                        Command="{Binding CreateAdminCommand}"/>
+                        Margin="5,0,0,-4"/>
                 </InlineUIContainer>
             </TextBlock>
         </StackPanel>

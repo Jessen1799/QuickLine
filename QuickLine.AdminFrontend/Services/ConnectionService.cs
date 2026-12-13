@@ -2,17 +2,14 @@
 using System.IO;
 using System.Net;
 using System.Net.Http;
-using System.Net.Sockets;
-using System.Text;
-using System.Threading.Tasks;
 using QuickLine.AdminFrontend.Interfaces;
 
 namespace QuickLine.AdminFrontend.Services;
 
-/**
- * Defines http connection and client
- * Exposes the client to other services
- */
+/// <summary>
+/// Defines http connection and client
+/// Exposes the client to other services
+/// </summary>
 public class ConnectionService : IConnectionService
 {
     private HttpClient _client;

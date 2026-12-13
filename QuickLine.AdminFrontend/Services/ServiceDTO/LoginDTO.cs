@@ -1,8 +1,8 @@
 ﻿namespace QuickLine.AdminFrontend.Services.ServiceDTO;
 
-/**
- * DTO used to transmit credentials via Json 
- */
+/// <summary>
+/// DTO used to transmit credentials via Json 
+/// </summary>
 public class LoginDTO
 {
     public string Email { get; set; }

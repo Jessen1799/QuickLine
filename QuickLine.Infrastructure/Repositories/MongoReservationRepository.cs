@@ -6,6 +6,9 @@ using QuickLine.Infrastructure.Settings;
 
 namespace QuickLine.Infrastructure.Repositories;
 
+/// <summary>
+/// Handles all reservation fetching and posting to database
+/// </summary>
 public class MongoReservationRepository : IReservationRepository
 {
     
@@ -34,7 +37,7 @@ public class MongoReservationRepository : IReservationRepository
         }
     }
 
-    //A get-all call with a filter to only list today's reservations
+    //A get-all call with a filter to only list today's reservations based on a timespan from 00:00 -> 23:59
     public async Task<List<Reservation>> GetReservationsAsync()
     {
         

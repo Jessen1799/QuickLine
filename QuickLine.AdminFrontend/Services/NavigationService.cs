@@ -6,9 +6,9 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace QuickLine.AdminFrontend.Services;
 
-/**
- * Navigation service for the admin frontend
- */
+/// <summary>
+/// Navigation service for the admin frontend
+/// </summary>
 public class NavigationService : INavigationService
 {
 

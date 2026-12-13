@@ -28,6 +28,8 @@ public class ViewLocator : IDataTemplate
     
     public Control? Build(object? param)
     {
+        //Pattern matching switch - checks which ViewModel is being passed to build
+        //Creates the corresponding view
         return param switch
         {
             AdminLoginViewModel => new AdminLoginView(),

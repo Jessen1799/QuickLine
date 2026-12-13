@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using QuickLine.AdminFrontend.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -7,6 +6,9 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace QuickLine.AdminFrontend.ViewModels;
 
+/// <summary>
+/// Defines the logic related to displaying queue and reservation numbers 
+/// </summary>
 public partial class AdminViewModel : ViewModelBase
 {
     private readonly INavigationService _navigationService;
@@ -14,7 +16,7 @@ public partial class AdminViewModel : ViewModelBase
     private readonly IQueueInfoService _queueInfoService;
     
     [ObservableProperty] private User _user;
-    [ObservableProperty] private string _currentQueueNumber; //placeholder datatype - not yet sure how to handle this 
+    [ObservableProperty] private string _currentQueueNumber; 
     [ObservableProperty] private string _totalReservations;
 
     public AdminViewModel(INavigationService navigationService, IReservationInfoService reservationInfoService, IQueueInfoService queueInfoService)
@@ -61,6 +63,7 @@ public partial class AdminViewModel : ViewModelBase
         while (true)
         {
             await DisplayReservations();
+            
             //Calls DisplayReservations() every 3 seconds
             await Task.Delay(3000);
         }

@@ -4,7 +4,7 @@ namespace QuickLine.Application.Interfaces;
 
 public interface IReservationService
 {
-    Task<bool> CreateReservationAsync(Reservation reservation);
+    Task<bool> CreateReservationAsync();
 
     Task<List<Reservation>> GetTodaysReservationAsync();
 }
