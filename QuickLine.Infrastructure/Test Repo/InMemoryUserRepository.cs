@@ -3,6 +3,9 @@ using QuickLine.Domain.Models;
 
 namespace QuickLine.Infrastructure.Test_Repo;
 
+/// <summary>
+/// A mock repository class using a list as temporary storage
+/// </summary>
 public class InMemoryUserRepository : IUserRepository
 {
     private readonly List<User> _users = new();
