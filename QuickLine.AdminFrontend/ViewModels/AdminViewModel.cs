@@ -16,16 +16,6 @@ public partial class AdminViewModel : ViewModelBase
     [ObservableProperty] private User _user;
     [ObservableProperty] private string _currentQueueNumber; //placeholder datatype - not yet sure how to handle this 
     [ObservableProperty] private string _totalReservations;
-    
-    
-    //needs notifyPropertyChanged to notify that queueStopped should update with queueRunning updates 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(QueueStopped))]
-    
-    private bool _queueRunning;
-    
-    //sets queueStopped to be the opposite of queueRunning
-    public bool QueueStopped => !QueueRunning; 
 
     public AdminViewModel(INavigationService navigationService, IReservationInfoService reservationInfoService, IQueueInfoService queueInfoService)
     {
@@ -53,22 +43,6 @@ public partial class AdminViewModel : ViewModelBase
         string queue = await _queueInfoService.FetchQueue();
         
         CurrentQueueNumber = queue;
-    }
-
-    //Defines when the queue system needs to be started
-    [RelayCommand]
-    private void StartQueue()
-    {
-        //Used as an IsVisible bool - should make Stop queue button visible when Start queue is clicked
-        QueueRunning = true;
-    }
-    
-    //Defines when the queue system needs to be stopped
-    [RelayCommand]
-    private void StopQueue()
-    {
-        //Used as an IsVisible bool - should make Start queue button visible when Stop queue is clicked
-        QueueRunning = false;
     }
 
     private async Task DisplayReservations()
