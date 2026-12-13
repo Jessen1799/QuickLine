@@ -4,9 +4,10 @@ using QuickLine.Domain.Models;
 
 namespace QuickLine.Application.Services;
 
-/**
- * A Class for coordination, storing and controlling business logic around the User domain object
- */
+
+/// <summary>
+/// A Class for coordinating, storing and controlling business logic around the User domain object
+/// </summary>
 public class UserService : IUserService
 {
     private readonly IUserRepository _userRepository;
@@ -16,7 +17,15 @@ public class UserService : IUserService
         _userRepository = userRepository;
     }
     
-    //A method for storing a new User/Admin to the database
+    /// <summary>
+    /// A method for storing a User to the database using UserRepository.
+    /// The supplied role is used to create different type of User
+    /// </summary>
+    /// <param name="email"></param>
+    /// <param name="password"></param>
+    /// <param name="role"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
     public async Task<bool> RegisterUserAsync(string email, string password, string role)
     {
         
@@ -48,10 +57,16 @@ public class UserService : IUserService
     }
     
 
-    // a method for validating a User from the database
+  
+    /// <summary>
+    /// A method for validating a User from the database using UserRepository.
+    /// </summary>
+    /// <param name="email"></param>
+    /// <param name="password"></param>
+    /// <returns></returns>
     public async Task<User?> ValidateUserAsync(string email, string password)
     {
-        //Check user exist in the databae
+        //Check user exist in the database
         var existingUser = await _userRepository.ReadUserByEmailAsync(email);
         
         //return null if User not in the database
@@ -66,7 +81,11 @@ public class UserService : IUserService
         return existingUser;
     }
 
-    //a method for getting all registered users from database
+    
+    /// <summary>
+    /// a method for getting all registered users from database using UserRepository
+    /// </summary>
+    /// <returns></returns>
     public Task<List<User>> GetAllUsersAsync()
     {
         return  _userRepository.GetAllUsersAsync();

@@ -6,6 +6,9 @@ using QuickLine.Infrastructure.Settings;
 
 namespace QuickLine.Infrastructure.Repositories;
 
+/// <summary>
+/// A class implementing IUserRepository with MongoDB
+/// </summary>
 public class MongoUserRepository : IUserRepository
 {
     private readonly IMongoCollection<User> _users;
@@ -14,10 +17,14 @@ public class MongoUserRepository : IUserRepository
         var mongoDb = mongoClient.GetDatabase(quickLineDb.Value.DatabaseName);
         _users = mongoDb.GetCollection<User>(quickLineDb.Value.UsersCollectionName);
         
-        ConfigureIndexes();
+        ConfigureEmailIndexes();
     }
     
-    private void ConfigureIndexes()
+    /// <summary>
+    /// Private helper method for configuring indexing on Email
+    /// to ensure no duplicate Email and faster lookup
+    /// </summary>
+    private void ConfigureEmailIndexes()
     {
         
         //Index Emails in Ascending order, Make Email look up faster
@@ -37,6 +44,11 @@ public class MongoUserRepository : IUserRepository
     }
     
 
+    /// <summary>
+    /// A method for storing the supplied user in MongoDB
+    /// </summary>
+    /// <param name="user"></param>
+    /// <returns></returns>
     public async Task<bool> CreateUserAsync(User user)
     {
         try
@@ -54,16 +66,22 @@ public class MongoUserRepository : IUserRepository
         }
     }
 
-    public async Task<User?> ReadUserByEmailAsync(string userEmail)
+    
+    /// <summary>
+    /// A method for getting a user from MongoDB using the supplied email
+    /// </summary>
+    /// <param name="email"></param>
+    /// <returns></returns>
+    public async Task<User?> ReadUserByEmailAsync(string email)
     {
         //Check for null or whitespace
-        if (string.IsNullOrWhiteSpace(userEmail))
+        if (string.IsNullOrWhiteSpace(email))
         {
             return null;
         }
         
         // normalize mail
-        var normMail = userEmail.ToLowerInvariant();
+        var normMail = email.ToLowerInvariant();
         
         //Find user from database using mail
         var user = await _users.Find(userDb => userDb.Email == normMail).FirstOrDefaultAsync();
@@ -72,6 +90,11 @@ public class MongoUserRepository : IUserRepository
         return user;
     }
 
+    
+    /// <summary>
+    /// A method for getting all users from MongoDB
+    /// </summary>
+    /// <returns></returns>
     public async Task<List<User>> GetAllUsersAsync()
     {
         //Get all user with an empty filter
