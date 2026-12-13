@@ -6,9 +6,9 @@ using QuickLine.AdminFrontend.Interfaces;
 
 namespace QuickLine.AdminFrontend.Services;
 
-/**
- * Handles reservation fetches from backend
- */
+/// <summary>
+/// Handles reservation fetches from backend
+/// </summary>
 public class ReservationInfoService : IReservationInfoService
     
 {

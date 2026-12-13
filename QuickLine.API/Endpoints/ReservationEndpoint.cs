@@ -1,12 +1,11 @@
-﻿using QuickLine.API.AuthSettings;
-using QuickLine.Application.Interfaces;
-using QuickLine.Domain.Models;
-using static System.DateTime;
+﻿using QuickLine.Application.Interfaces;
+
 
 namespace QuickLine.API.Endpoints;
-    /**
-     * These endpoints handle all reservation calls to the database
-    */
+
+/// <summary>
+/// Endpoints related to reservation calls to the database
+/// /// </summary>
 public static class ReservationEndpoint
 {
     public static IEndpointRouteBuilder MapReservation(this IEndpointRouteBuilder endpoints)
@@ -14,13 +13,8 @@ public static class ReservationEndpoint
         //Post reservation to the database - used by user
         endpoints.MapPost("/reservation", async (IReservationService reservationService) =>
         {
-            Reservation reservation = new Reservation();
-
-            //Sets datetime of client-made reservation to a defined time format to ensure uniformity across timezones
-            reservation.reservationDate = UtcNow.Date;
-            
-            //Passes today's reservation to service layer
-            var result = await reservationService.CreateReservationAsync(reservation);
+            //Calls service layer to create a reservation
+            var result = await reservationService.CreateReservationAsync();
             
             //Validates if post was successful
             if (!result)

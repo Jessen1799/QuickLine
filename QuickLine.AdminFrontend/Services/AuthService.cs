@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using QuickLine.AdminFrontend.Interfaces;
@@ -7,6 +6,9 @@ using QuickLine.AdminFrontend.Services.ServiceDTO;
 
 namespace QuickLine.AdminFrontend.Services;
 
+/// <summary>
+/// Handles authorization and authentication calls to backend via cookies
+/// </summary>
 public class AuthService : IAuthService
 {
     private IConnectionService _connectionService;

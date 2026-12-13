@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Http.Json;
-using System.Text.Json;
+﻿using System.Net.Http.Json;
 using System.Threading.Tasks;
 using QuickLine.AdminFrontend.Interfaces;
 
 namespace QuickLine.AdminFrontend.Services;
 
+/// <summary>
+/// Handles queue fetching from backend
+/// </summary>
 public class QueueInfoService : IQueueInfoService
 {
 
