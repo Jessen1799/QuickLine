@@ -30,7 +30,7 @@ public class ReservationInfoService : IReservationInfoService
         var client = _connectionService.GetClient();
         
         //Fetches all reservations as JsonElement via the backend API
-        var reservationsFromBackend = await client.GetFromJsonAsync<List<JsonElement>>("/get/reservation");
+        var reservationsFromBackend = await client.GetFromJsonAsync<List<JsonElement>>("/reservation");
 
         //Checks if list of JsonElements from backend is null
         if (reservationsFromBackend == null)
