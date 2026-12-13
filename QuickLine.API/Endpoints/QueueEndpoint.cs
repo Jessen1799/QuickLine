@@ -27,7 +27,7 @@ public static class QueueEndpoint
         });
 
         //Generates a new number - used by user
-        endpoints.MapGet("/queuenumber", async (IQueueService queueService) =>
+        endpoints.MapGet("/queuenumber", (IQueueService queueService) =>
         {
             //Client wants to draw a number in queue.
             //queueService class handles logic
@@ -44,7 +44,7 @@ public static class QueueEndpoint
         });
         
         //Gets current number getting serviced in queue - used by admin
-        endpoints.MapGet("/admin/currentnumber", async (IQueueService queueService) =>
+        endpoints.MapGet("/admin/currentnumber", (IQueueService queueService) =>
         {
             //Invoke service layer to get the current queue number specifically for admin
             //Store for return purpose and check
@@ -60,7 +60,7 @@ public static class QueueEndpoint
         });
         
         //Gets current number getting serviced in queue - used by user and display screen
-        endpoints.MapGet("/user/currentnumber", async (IQueueService queueService) =>
+        endpoints.MapGet("/user/currentnumber", (IQueueService queueService) =>
         {
             //Invoke service layer to get the current queue number for user
             //Store for return purpose and check
