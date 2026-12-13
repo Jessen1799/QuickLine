@@ -11,16 +11,12 @@ public static class QueueEndpoint
     public static IEndpointRouteBuilder MapQueue(this IEndpointRouteBuilder endpoints)
     {
         //Upload queue list to database - used by admin
-        endpoints.MapPost("/upload/queuelist", async (int totalQueueNumber, IQueueService queueService) =>
+        endpoints.MapPost("/queuelist", async (IQueueService queueService) =>
         {
             //We need to validate the input in HTTP request from client.
             //In this case specifically: A number which defines the total queue number for people who have been in line for the day.
             //If number sent by client is valid => Upload queue list for the day.
-            /*if (totalQueueNumber < 0)
-            {
-                return Results.BadRequest("No queue number provided");
-            }*/
-            var result = await queueService.RegisterQueuelistAsync(totalQueueNumber);
+            var result = await queueService.RegisterQueuelistAsync();
 
             if (!result)
             {
@@ -31,53 +27,52 @@ public static class QueueEndpoint
         });
 
         //Generates a new number - used by user
-        endpoints.MapGet("/drawnumber", async (IQueueService queueService) =>
+        endpoints.MapGet("/queuenumber", async (IQueueService queueService) =>
         {
             //Client wants to draw a number in queue.
             //queueService class handles logic
             //Returns a number
             //Responds to client with an int which is the unique number in queue.
             var result = queueService.GetNewQueueNumber();
+
+            if (result <= 0)
+            {
+                return Results.BadRequest("Error occured while trying to get new queue number");
+            }
             
             return Results.Ok(result);
         });
         
         //Gets current number getting serviced in queue - used by admin
-        endpoints.MapGet("/currentnumber/admin", async (IQueueService queueService) =>
+        endpoints.MapGet("/admin/currentnumber", async (IQueueService queueService) =>
         {
-            //Need to respond with current number in queue being dealt with
-            try
-            {
-                var currentNumber = queueService.GetCurrentQueueNumberAdmin();
-                return Results.Ok(currentNumber);
-            }
-            catch (Exception exceptionFromQueueService)
-            {
-                Console.WriteLine(exceptionFromQueueService.Message);
-                return Results.BadRequest("Error occured while trying to get current queue number. No more queue numbers available.");
-            }
-            //var currentNumber = await queueService.GetCurrentQueueNumberAsync();
+            //Invoke service layer to get the current queue number specifically for admin
+            //Store for return purpose and check
+            //return the number to client
             
-            //return Results.Ok(currentNumber);
+            var currentNumber = queueService.GetCurrentQueueNumberAdmin();
+            
+            if (currentNumber <= 0)
+            {
+                return Results.BadRequest("Error occured while trying to get current queue number");
+            }
+            return Results.Ok(currentNumber);
         });
         
         //Gets current number getting serviced in queue - used by user and display screen
-        endpoints.MapGet("/currentnumber/user", async (IQueueService queueService) =>
+        endpoints.MapGet("/user/currentnumber", async (IQueueService queueService) =>
         {
-            //Need to respond with current number in queue being dealt with
-            try
+            //Invoke service layer to get the current queue number for user
+            //Store for return purpose and check
+            //return the number to client
+            var currentNumber = queueService.GetCurrentQueueNumberUser();
+
+            if (currentNumber <= 0)
             {
-                var currentNumber = queueService.GetCurrentQueueNumberUser();
-                return Results.Ok(currentNumber);
+                return Results.BadRequest("Error occured while trying to get current queue number");
             }
-            catch (Exception exceptionFromQueueService)
-            {
-                Console.WriteLine(exceptionFromQueueService.Message);
-                return Results.BadRequest("Error occured while trying to get current queue number. No more queue numbers available.");
-            }
-            //var currentNumber = await queueService.GetCurrentQueueNumberAsync();
             
-            //return Results.Ok(currentNumber);
+            return Results.Ok(currentNumber);
         });
         
         

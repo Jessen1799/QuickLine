@@ -61,6 +61,7 @@ public partial class App : Application
             return new HttpClient(handler);
         });
 
+        //All singleton services 
         servies.AddSingleton<INavigationService, NavigationService>();
         servies.AddSingleton<IConnectionService, ConnectionService>();
         servies.AddSingleton<IReservationInfoService, ReservationInfoService>();
@@ -69,6 +70,7 @@ public partial class App : Application
         servies.AddSingleton<AdminViewModel>();
         servies.AddSingleton<MainViewModel>();
         
+        //All transient services
         servies.AddTransient<AdminLoginViewModel>();
 
         return servies.BuildServiceProvider();

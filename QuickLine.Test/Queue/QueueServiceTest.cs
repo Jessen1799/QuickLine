@@ -19,47 +19,6 @@ public class QueueServiceTesting
         _service = new QueueService(_queueRepository);
     }
     
-    /// <summary>
-    /// Tests if methods functionality acts as expected.
-    /// Specifically functionality: Validation and whether it returns the correct boolean.
-    /// </summary>
-    [Test]
-    public async Task RegisterQueuelistAsync_ReturnTrueOnSuccess()
-    {
-        //Using triple A method to setup test.
-        //Need to test if method is given a valid number "totalQueueNumber" and returns true upon success.
-        
-        //Arrange
-        var totalQueueNumber = 89;
-
-        //Act
-        var result = await _service.RegisterQueuelistAsync(totalQueueNumber);
-
-        //Assert
-        Assert.That(result, Is.True);
-    }
-    
-    
-    /// <summary>
-    /// Tests if methods functionality acts as expected.
-    /// Specifically functionality: Validation and whether it returns the correct boolean.
-    /// </summary>
-    [Test]
-    public async Task RegisterQueuelistAsync_ReturnFalseOnFailure()
-    {
-        //Using triple A method to setup test.
-        //Need to test if method is given an invalid number "totalQueueNumber" and returns false upon failure.
-        
-        //Arrange
-        //Total queue number we want to upload
-        var totalQueueNumber = -89;
-
-        //Act
-        var result = await _service.RegisterQueuelistAsync(totalQueueNumber);
-
-        //Assert
-        Assert.That(result, Is.False);
-    }
     
     /// <summary>
     /// Tests if method can increment variable correct and return the number.

@@ -6,7 +6,7 @@ using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Constants;
 
 namespace QuickLine.API.Endpoints;
-
+ 
 
 /// <summary>
 /// A class holding an IEndpointRouteBuilder extension method for API calls that
@@ -22,7 +22,7 @@ public static class UserEndpoint
     public static IEndpointRouteBuilder MapAuthentication(this IEndpointRouteBuilder endpoints)
     {
         //Post for registering a User to the system
-        endpoints.MapPost("/register/user", async (UserDTO userDto, IUserService userService) =>
+        endpoints.MapPost("/user", async (UserDTO userDto, IUserService userService) =>
         {
             try
             {
@@ -47,7 +47,7 @@ public static class UserEndpoint
         
         
         //Post for registering an Admin to the system
-        endpoints.MapPost("/register/admin", async (UserDTO userDto, IUserService userService) =>
+        endpoints.MapPost("/admin", async (UserDTO userDto, IUserService userService) =>
         {
             try
             {
@@ -119,7 +119,7 @@ public static class UserEndpoint
             
         }).AllowAnonymous(); 
         
-        //Get for verifying admin
+        //Verification of admin
         endpoints.MapGet("/verify/admin", () => Results.Ok()).RequireAuthorization(AuthPolicy.AdminOnly);
         
         //Post for logout
@@ -133,5 +133,4 @@ public static class UserEndpoint
         
         return endpoints;
     }
-    
 }

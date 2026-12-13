@@ -2,11 +2,12 @@ using System.Threading.Tasks;
 using QuickLine.AdminFrontend.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using QuickLine.AdminFrontend.Services.ServiceDTO;
-
 
 namespace QuickLine.AdminFrontend.ViewModels;
 
+/// <summary>
+/// Defines the logic related to the admin logic screen
+/// </summary>
 public partial class AdminLoginViewModel : ViewModelBase
 {
     [ObservableProperty] private User _user = new();
@@ -18,15 +19,15 @@ public partial class AdminLoginViewModel : ViewModelBase
     {
         _navigationService = navigationService;
         _authService = authService;
-
-        //User.PropertyChanged += (sender, args) => LoginCommand.NotifyCanExecuteChanged();
     }
 
+    //Handles login functionality by passing properties to service layer for validation
     [RelayCommand]
     private async Task Login()
     {
         var success = false;
         
+        //Checks whether the properties are empty or null and if both are filled in
         if (!string.IsNullOrEmpty(User.Email) && !string.IsNullOrEmpty(User.Password))
         {
             success = await _authService.LoginAsync(User.Email, User.Password);
@@ -38,10 +39,4 @@ public partial class AdminLoginViewModel : ViewModelBase
             _navigationService.NavigateTo<AdminViewModel>(User);
         }
     }
-    
-    [RelayCommand]
-    private void CreateAdmin()
-    {
-        
-    } 
 }
