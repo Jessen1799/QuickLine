@@ -26,7 +26,7 @@ public partial class MainViewModel : ViewModelBase
     /// When queue number changes, property is set and notifies all and UI is updated with new number.
     /// </summary>
     [RelayCommand]
-    public async Task RequestCurrentNumberEndpoint()
+    private async Task RequestCurrentNumberEndpoint()
     {
         //Call an async GET to the endpoint and store HttpResponse in variable
         //Convert the HttpResponseMessage to int
@@ -38,7 +38,7 @@ public partial class MainViewModel : ViewModelBase
         while (true)
         {
             //GET request to specified endpoint (API), store response
-            var httpResponse = await _client.GetAsync("currentnumber");
+            var httpResponse = await _client.GetAsync("/user/currentnumber");
 
             //Converts HttpResponseMessage -> int
             var response = int.Parse(httpResponse.Content.ReadAsStringAsync().Result);
@@ -53,19 +53,5 @@ public partial class MainViewModel : ViewModelBase
             //Delay to not spam API with requests
             await Task.Delay(5000);
         }
-        /*
-        var httpResponse = await _client.GetAsync("currentnumber");
-
-        var response = int.Parse(httpResponse.Content.ReadAsStringAsync().Result);
-        
-        if (response == CurrentQueueNumber)
-        {
-            return;
-        }
-        
-        CurrentQueueNumber = response;*/
     }
-    
-    
-    
 }

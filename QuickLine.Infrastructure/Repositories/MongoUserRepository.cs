@@ -17,6 +17,23 @@ public class MongoUserRepository : IUserRepository
         ConfigureIndexes();
     }
     
+    public async Task<bool> CreateUserAsync(User user)
+    {
+        try
+        {
+            //insert user into database 
+            await _users.InsertOneAsync(user);
+            return true;
+            
+            //Throws MongoWriteException if Email is duplicated
+        }
+        catch (MongoWriteException e)
+        {
+            Console.WriteLine(e);
+            return false;
+        }
+    }
+    
     private void ConfigureIndexes()
     {
         
@@ -34,24 +51,6 @@ public class MongoUserRepository : IUserRepository
 
         //Create the index in the Mongo User collection
         _users.Indexes.CreateOne(indexModel);
-    }
-    
-
-    public async Task<bool> CreateUserAsync(User user)
-    {
-        try
-        {
-            //insert user into database 
-            await _users.InsertOneAsync(user);
-            return true;
-            
-            //Throws MongoWriteException if Email is duplicated
-        }
-        catch (MongoWriteException e)
-        {
-            Console.WriteLine(e);
-            return false;
-        }
     }
 
     public async Task<User?> ReadUserByEmailAsync(string userEmail)

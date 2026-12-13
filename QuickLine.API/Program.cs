@@ -20,10 +20,8 @@ builder.Services.AddOpenApi();
 
 #region Registration of repositories in DI-container
 builder.Services.AddSingleton<IUserRepository, MongoUserRepository>();
-//builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
 builder.Services.AddSingleton<IQueueRepository, MongoQueueRepository>();
-//builder.Services.AddSingleton<IReservationRepository, MongoReservationRepository>();
-builder.Services.AddSingleton<IReservationRepository, InMemoryReservationRepository>();
+builder.Services.AddSingleton<IReservationRepository, MongoReservationRepository>();
 #endregion
 
 #region Registration of MongoDB in DI-container
