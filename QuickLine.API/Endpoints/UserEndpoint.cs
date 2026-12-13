@@ -9,7 +9,7 @@ namespace QuickLine.API.Endpoints;
 
 
 /// <summary>
-/// a class holding an IEndpointRouteBuilder extension method for API calls that
+/// A class holding an IEndpointRouteBuilder extension method for API calls that
 /// interact with the User Domain class.
 /// </summary>
 public static class UserEndpoint
