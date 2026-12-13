@@ -21,7 +21,7 @@ public static class UserEndpoint
     /// <returns></returns>
     public static IEndpointRouteBuilder MapAuthentication(this IEndpointRouteBuilder endpoints)
     {
-        //Post for registering a User to the system
+        //Post for registering a User to the system 
         endpoints.MapPost("/user", async (UserDTO userDto, IUserService userService) =>
         {
             try
