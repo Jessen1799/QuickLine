@@ -104,12 +104,13 @@ public static class AuthEndpoint
             var principal = new ClaimsPrincipal(identity);
             
             //Pack in our principal in Cookie with cookie scheme selected and write the Set-cookie
-            //header to the response using httpcontext 
+            //header to the response using httpContext 
             await httpContext.SignInAsync(AuthSchemes.Cookie, principal);
             return Results.Ok("Login successful");
             
         }).AllowAnonymous(); 
         
+        endpoints.MapGet("/verify/admin", () => Results.Ok()).RequireAuthorization(AuthPolicy.AdminOnly);
         
         //Post for logout
         endpoints.MapPost("/logout", async (HttpContext httpContext) =>

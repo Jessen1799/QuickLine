@@ -24,15 +24,25 @@ public class AuthService : IAuthService
         //Gets the shared http client
         var client = _connectionService.GetClient();
         
-        //Sends credentials to login endpoint as cookie
+        //Sends credentials to login endpoint as Json
         using var response = await client.PostAsJsonAsync("/login", payload);
         
-        //Calls dispose on the variable after usage
-        client.Dispose();
         
         //Used as a navigation check
         if (!response.IsSuccessStatusCode)
         {
+            Console.WriteLine("Login failed, sending false");
+            return false;
+        }
+        
+        //verify that it is an admin that is login in
+        using var adminResponse = await client.GetAsync("/verify/admin");
+        
+        //Used as a navigation check
+        if (!adminResponse.IsSuccessStatusCode)
+        {
+            await client.PostAsync("/logout", null);
+            
             return false;
         }
 

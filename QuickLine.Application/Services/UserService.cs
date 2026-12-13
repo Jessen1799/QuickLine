@@ -51,8 +51,6 @@ public class UserService : IUserService
     // a method for validating a User from the database
     public async Task<User?> ValidateUserAsync(string email, string password)
     {
-        
-        /*
         //Check user exist in the databae
         var existingUser = await _userRepository.ReadUserByEmailAsync(email);
         
@@ -63,11 +61,9 @@ public class UserService : IUserService
         {
             return null;
         }
-        */
-
-        User testUser = User.Factory.CreateAdmin("mikkel@live.dk", "1234"); 
+        
         //return User if password matches
-        return testUser;
+        return existingUser;
     }
 
     //a method for getting all registered users from database
