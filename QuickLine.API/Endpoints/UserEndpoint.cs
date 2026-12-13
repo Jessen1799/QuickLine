@@ -4,16 +4,21 @@ using QuickLine.API.AuthSettings;
 using QuickLine.API.Endpoints.DTO;
 using QuickLine.Application.Interfaces;
 using QuickLine.Domain.Constants;
-using QuickLine.Domain.Models;
 
 namespace QuickLine.API.Endpoints;
- 
 
-/**
- * These endpoint handles Authentication calls to the API
- */
-public static class AuthEndpoint
+
+/// <summary>
+/// a class holding an IEndpointRouteBuilder extension method for API calls that
+/// interact with the User Domain class.
+/// </summary>
+public static class UserEndpoint
 {
+    /// <summary>
+    /// A static method with user authentication and registration endpoints.
+    /// </summary>
+    /// <param name="endpoints"></param>
+    /// <returns></returns>
     public static IEndpointRouteBuilder MapAuthentication(this IEndpointRouteBuilder endpoints)
     {
         //Post for registering a User to the system
@@ -59,6 +64,7 @@ public static class AuthEndpoint
             }
             catch (ArgumentException ex)
             {
+                //Catch bubble up exception from User
                 Console.WriteLine(ex);
                 return Results.BadRequest(ex.Message);
             }
@@ -69,10 +75,13 @@ public static class AuthEndpoint
         //Get for getting all Users and Admins from the database
         endpoints.MapGet("/users", async (IUserService userService ) =>
         {
+            //Get user from database
             var users = await userService.GetAllUsersAsync();
 
+            //Convert to Dto
             var returnUserDtos = users.Select(user => new ReturnUserDTO(user.Email, user.Role));
             
+            //return Dtos
             return Results.Ok(returnUserDtos);
 
         }).RequireAuthorization(AuthPolicy.AdminOnly); 
@@ -110,6 +119,7 @@ public static class AuthEndpoint
             
         }).AllowAnonymous(); 
         
+        //Get for verifying admin
         endpoints.MapGet("/verify/admin", () => Results.Ok()).RequireAuthorization(AuthPolicy.AdminOnly);
         
         //Post for logout
@@ -121,11 +131,7 @@ public static class AuthEndpoint
             return Results.Ok("Logout successful");
         }).RequireAuthorization();
         
-        
-        
-        
         return endpoints;
     }
-    
     
 }
