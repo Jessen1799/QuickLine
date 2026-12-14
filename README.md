@@ -4,9 +4,7 @@ A simplistic queue-management system for use at campus canteen
 
 ## Description
 
-This simplistic queue-management system is intended for internal academy usage by external catering service. 
-The solution is dockerized and ships with an admin interface as well as a user interface - each connected to a NoSQL database (MongoDB) via a shared API. This program is intended as a POC and will therefore not come with any
-installation package. Requires Docker to run.
+This User UI is part of the QuickLine queue management system project
 
 ## Getting Started
 
