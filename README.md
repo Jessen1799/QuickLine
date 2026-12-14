@@ -12,9 +12,10 @@ installation package. Requires Docker to run.
 
 To setup project - Enter project terminal
 ```
- 1. docker compose up --build
- 2. Run admin frontend
+docker compose up --build
 ```
+To access Admin UI, run the separate QuickLine.AdminFrontend project
+
 
 ## Authors
 
