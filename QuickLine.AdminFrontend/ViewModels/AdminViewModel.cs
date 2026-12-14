@@ -39,7 +39,7 @@ public partial class AdminViewModel : ViewModelBase
 
     //Fetches next number in the queue from the backend
     [RelayCommand]
-    private async void NextNumber()
+    private async Task NextNumber()
     {
         //String fetch from backend
         string queue = await _queueInfoService.FetchQueue();
