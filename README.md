@@ -10,12 +10,10 @@ installation package. Requires Docker to run.
 
 ## Getting Started
 
-### Dependencies
-
-* Docker
-
+To setup project - Enter project terminal
 ```
-docker setup in progress
+ 1. docker compose up --build
+ 2. Run admin frontend
 ```
 
 ## Authors
@@ -24,12 +22,11 @@ docker setup in progress
 * [Mikkel Skov Norinder](https://github.com/Mikkelno1)
 * [Oliver Bräuner Jessen](https://github.com/Jessen1799) 
 
-## Version History
+## Technology
 
-* 0.2
-    * Added Readme    
-* 0.1
-    * Added skeleton architecture
+* Docker  
+* MongoDB - version 7
+    
 
 ## Acknowledgments
 
