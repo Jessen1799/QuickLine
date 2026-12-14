@@ -33,3 +33,7 @@ To access Admin UI, run the separate QuickLine.AdminFrontend project
 
 Inspiration, code snippets, etc.
 * [A simple README.md template](https://gist.github.com/DomPizzie/7a5ff55ffa9081f2de27c315f5018afc)
+* [Inspiration on how to integrate mongodb](https://oneuptime.com/blog/post/2026-03-31-mongodb-how-to-build-a-rest-api-with-mongodb-and-aspnet-core/view)
+* [Docker healthcheck](https://oneuptime.com/blog/post/2026-03-31-mongodb-docker-health-checks/view)
+* [NUnit testcase](https://docs.nunit.org/articles/nunit/writing-tests/attributes/testcase.html)
+* [Email regex](https://www.youtube.com/watch?v=8IL_oYyRG_I)
