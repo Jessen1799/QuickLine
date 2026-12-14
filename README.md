@@ -15,7 +15,7 @@ To setup project - Enter project terminal
 docker compose up --build
 ```
 To access Admin UI, run the separate QuickLine.AdminFrontend project
-
+To acces User UI, run the [QuickLine user UI]https://github.com/Jessen1799/quicklinefrontenduser project
 
 ## Authors
 
